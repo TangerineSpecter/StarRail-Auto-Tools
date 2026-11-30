@@ -303,16 +303,16 @@ describe("character variant isolation & lightweight combat simulator", () => {
           slot: "Head",
           mainStat: "HP",
           mainStatValue: 705.6,
-          substats: [{ kind: "normal", key: "CRIT Rate_", value: 12 }],
+          substats: [{ kind: "normal", key: "CRIT Rate", value: 12 }],
         },
         {
           setId: 115,
           slot: "Hands",
           mainStat: "ATK",
           mainStatValue: 352.8,
-          substats: [{ kind: "normal", key: "CRIT DMG_", value: 24 }],
+          substats: [{ kind: "normal", key: "CRIT DMG", value: 24 }],
         },
-        { setId: 115, slot: "Body", mainStat: "CRIT Rate_", mainStatValue: 32.4, substats: [] },
+        { setId: 115, slot: "Body", mainStat: "CRIT Rate", mainStatValue: 32.4, substats: [] },
         { setId: 115, slot: "Feet", mainStat: "SPD", mainStatValue: 25, substats: [] },
         {
           setId: 306,
@@ -321,10 +321,14 @@ describe("character variant isolation & lightweight combat simulator", () => {
           mainStatValue: 38.88,
           substats: [],
         },
-        { setId: 306, slot: "LinkRope", mainStat: "ATK_", mainStatValue: 43.2, substats: [] },
+        { setId: 306, slot: "LinkRope", mainStat: "ATK%", mainStatValue: 43.2, substats: [] },
       ],
     });
     expect(resolved.available).toBe(true);
+    // Must read full equipped standing stats (attack/speed/energyRegenRate), not raw base stats
+    expect(resolved.combatant!.standing.atk).toBeGreaterThan(2200);
+    expect(resolved.combatant!.standing.speed).toBeGreaterThan(120);
+    expect(resolved.combatant!.standing.energyRegenRate).toBeCloseTo(0, 4);
     const previews = evaluateCharacterSkillPreviews(resolved.combatant!);
     expect(previews.length).toBeGreaterThanOrEqual(3);
     expect(formatDamageCompact(1542000)).toBe("154.2万");

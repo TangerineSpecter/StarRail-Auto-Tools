@@ -6,6 +6,7 @@ import {
   resolveCharacterCatalogue,
 } from "@/shared/catalogue";
 import {
+  calculateStandingSpeed,
   calculateStandingStats,
   isMaxStandingEquipment,
   lightConeSkillEffect,
@@ -74,24 +75,31 @@ export function standingStatsToCombatantStats(
   base: { hp: number; attack: number; defense: number; speed: number },
   coneBase: { hp: number; attack: number; defense: number },
   level: number,
+  exactSpeed?: number,
 ): CombatantStats {
   const baseHp = base.hp + coneBase.hp;
   const baseAtk = base.attack + coneBase.attack;
   const baseDef = base.defense + coneBase.defense;
+  const hasEnergyRegen = stats.some((s) => s.key === "energyRegen");
+  const rawEnergyRegen = hasEnergyRegen ? statByKey(stats, "energyRegen") : 1;
 
   return {
     level,
     base: { hp: baseHp, atk: baseAtk, def: baseDef, speed: base.speed },
     hp: statByKey(stats, "hp") || baseHp,
-    atk: statByKey(stats, "atk") || baseAtk,
-    def: statByKey(stats, "def") || baseDef,
-    speed: statByKey(stats, "spd") || base.speed,
+    atk: statByKey(stats, "attack") || statByKey(stats, "atk") || baseAtk,
+    def: statByKey(stats, "defense") || statByKey(stats, "def") || baseDef,
+    speed:
+      (exactSpeed && Number.isFinite(exactSpeed) && exactSpeed > 0 ? exactSpeed : 0) ||
+      statByKey(stats, "speed") ||
+      statByKey(stats, "spd") ||
+      base.speed,
     critRate: statByKey(stats, "critRate") || 0.05,
     critDamage: statByKey(stats, "critDmg") || 0.5,
     breakEffect: statByKey(stats, "breakEffect"),
     effectHitRate: statByKey(stats, "effectHitRate"),
     effectRes: statByKey(stats, "effectRes"),
-    energyRegenRate: statByKey(stats, "energyRegen"),
+    energyRegenRate: Math.max(0, rawEnergyRegen - 1),
     healingBoost: statByKey(stats, "healingBoost"),
     elation: 0,
     genericDamageBoost: 0,
@@ -187,7 +195,7 @@ export function resolveCombatantFromCharacter(
     .filter((node) => traceNodeEnabled(disabledTraceNodes, source.characterId, node.id))
     .flatMap((node) => node.stats);
 
-  const standingStats = calculateStandingStats({
+  const standingInput = {
     characterBase: catalogue.baseStats,
     lightConeBase: coneEntry.baseStats,
     relics,
@@ -196,7 +204,9 @@ export function resolveCombatantFromCharacter(
     lightConeEffects: lcEffect ? [lcEffect] : [],
     equipment:
       review.unreviewedSources.length || review.missingInputs.length ? undefined : equipment,
-  });
+  };
+  const standingStats = calculateStandingStats(standingInput);
+  const exactSpeed = calculateStandingSpeed(standingInput);
 
   const sets: EquippedSetCount[] = [];
   for (const [setId, count] of pieceCounts) {
@@ -242,6 +252,7 @@ export function resolveCombatantFromCharacter(
         catalogue.baseStats,
         coneEntry.baseStats,
         source.level || 80,
+        exactSpeed,
       ),
       sets,
       lightCone,
