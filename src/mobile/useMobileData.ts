@@ -9,8 +9,8 @@ export function useMobileData() {
 
   async function loadSettings() {
     try {
-      settings.value = await syncApi.getSettings();
-      settings.value.protocol = "webdav";
+      const saved = await syncApi.getSettings();
+      settings.value = { ...saved, protocol: saved.protocol === "sftp" ? "sftp" : "webdav" };
     } catch (cause) {
       error.value = String(cause);
     }
@@ -21,7 +21,7 @@ export function useMobileData() {
     loading.value = true;
     error.value = "";
     try {
-      const value = { ...settings.value, protocol: "webdav" as const };
+      const value = settings.value;
       await syncApi.saveSettings(value);
       const result = await syncApi.download(value);
       if (result.status === "conflict") {

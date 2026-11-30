@@ -96,7 +96,7 @@ const featureItems = [
   {
     id: "sync",
     name: "同步",
-    description: "通过 WebDAV 从桌面端拉取最新只读数据快照",
+    description: "通过 WebDAV 或 SFTP 下载桌面端上传的数据快照",
   },
 ] as const;
 

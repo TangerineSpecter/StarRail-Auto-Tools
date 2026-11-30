@@ -17,7 +17,7 @@ vi.mock("@/shared/api/sync", () => ({
 beforeEach(() => vi.resetAllMocks());
 
 describe("mobile sync data", () => {
-  it("downloads only using WebDAV and stops on a conflict", async () => {
+  it("falls back to WebDAV for an unsupported protocol and stops on a conflict", async () => {
     mocks.getSettings.mockResolvedValue({
       protocol: "ftp",
       webdav: {
@@ -42,6 +42,19 @@ describe("mobile sync data", () => {
       expect.objectContaining({ protocol: "webdav" }),
     );
     expect(mocks.download).toHaveBeenCalledTimes(1);
+    expect(data.error.value).toContain("停止下载");
+  });
+
+  it("loads a saved SFTP selection and uses it for conflict-protected downloads", async () => {
+    const settings = { protocol: "sftp", sftp: { host: "nas.example.com" } };
+    mocks.getSettings.mockResolvedValue(settings);
+    mocks.download.mockResolvedValue({ status: "conflict" });
+    const data = useMobileData();
+    await data.loadSettings();
+    expect(data.settings.value?.protocol).toBe("sftp");
+    expect(await data.download()).toBe(false);
+    expect(mocks.saveSettings).toHaveBeenCalledWith(settings);
+    expect(mocks.download.mock.calls).toEqual([[settings]]);
     expect(data.error.value).toContain("停止下载");
   });
 });

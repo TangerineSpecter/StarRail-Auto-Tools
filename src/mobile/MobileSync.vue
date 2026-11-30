@@ -5,7 +5,7 @@ import { useMobileData } from "./useMobileData";
 import { inventoryApi } from "@/shared/api/inventory";
 import LoadingState from "@/shared/ui/LoadingState.vue";
 import { formatTime } from "@/shared/utils/display";
-import type { InventorySummary, SyncSettings } from "@/types";
+import type { InventorySummary } from "@/types";
 
 const emit = defineEmits<{ synced: [] }>();
 
@@ -25,13 +25,37 @@ const summary = ref<InventorySummary | null>(null);
 
 const activeError = computed(() => localError.value || syncError.value);
 const isBusy = computed(() => syncLoading.value);
+const protocols = [
+  { id: "webdav", label: "WebDAV" },
+  { id: "sftp", label: "SFTP" },
+] as const;
+type MobileProtocol = (typeof protocols)[number]["id"];
+const protocol = computed<MobileProtocol>(() =>
+  settings.value?.protocol === "sftp" ? "sftp" : "webdav",
+);
+const protocolLabel = computed(() => (protocol.value === "sftp" ? "SFTP" : "WebDAV"));
+const connection = computed(() => settings.value?.[protocol.value]);
+
+const sftpError = computed(() => {
+  const sftp = settings.value?.sftp;
+  if (!sftp?.host.trim() || !sftp.remotePath.trim() || !sftp.username.trim()) {
+    return "请填写 SFTP 主机、远端目录和用户名。";
+  }
+  if (!Number.isInteger(sftp.port) || sftp.port < 1 || sftp.port > 65535) {
+    return "端口必须在 1 到 65535 之间。";
+  }
+  if (!sftp.password && !sftp.privateKeyPath.trim()) return "请填写 SFTP 密码。";
+  return "";
+});
 
 const isConfigured = computed(() => {
-  const cfg = settings.value?.webdav;
-  return Boolean(cfg?.serverUrl?.trim() && cfg?.remotePath?.trim());
+  if (protocol.value === "sftp") return !sftpError.value;
+  const webdav = settings.value?.webdav;
+  return Boolean(webdav?.serverUrl.trim() && webdav.remotePath.trim());
 });
 
 const serverHost = computed(() => {
+  if (protocol.value === "sftp") return settings.value?.sftp.host.trim() ?? "";
   const url = settings.value?.webdav?.serverUrl?.trim();
   if (!url) return "";
   try {
@@ -82,31 +106,30 @@ function clearFeedback() {
   syncError.value = "";
 }
 
-function getWebDavSettingsPayload(): SyncSettings | null {
-  if (!settings.value) return null;
-  return {
-    ...settings.value,
-    protocol: "webdav",
-    webdav: {
-      ...settings.value.webdav,
-      serverUrl: settings.value.webdav.serverUrl.trim(),
-      remotePath: settings.value.webdav.remotePath.trim(),
-      username: settings.value.webdav.username.trim(),
-      password: settings.value.webdav.password,
-    },
-  };
+function selectProtocol(value: MobileProtocol) {
+  if (!settings.value || isBusy.value || protocol.value === value) return;
+  settings.value.protocol = value;
+  showPassword.value = false;
+  clearFeedback();
 }
 
 async function sync() {
+  if (!settings.value || isBusy.value) return;
   clearFeedback();
-  const payload = getWebDavSettingsPayload();
-  if (!payload || !payload.webdav.serverUrl) {
-    localError.value = "请先填写完整的服务器地址再开始下载。";
-    return;
-  }
-  if (!payload.webdav.remotePath.startsWith("/")) {
-    localError.value = "远端目录必须以 / 开头（例如 /StarRailTools/）。";
-    return;
+  if (protocol.value === "sftp") {
+    if (sftpError.value) {
+      localError.value = sftpError.value;
+      return;
+    }
+  } else {
+    if (!settings.value.webdav.serverUrl.trim()) {
+      localError.value = "请先填写完整的服务器地址再开始下载。";
+      return;
+    }
+    if (!settings.value.webdav.remotePath.trim().startsWith("/")) {
+      localError.value = "远端目录必须以 / 开头（例如 /StarRailTools/）。";
+      return;
+    }
   }
 
   const ok = await download();
@@ -143,13 +166,13 @@ async function sync() {
           <div class="header-titles">
             <div class="title-with-pill">
               <h2>数据同步站</h2>
-              <span class="protocol-tag">WebDAV</span>
+              <span class="protocol-tag">{{ protocolLabel }}</span>
             </div>
             <p class="header-subtitle">
               {{
                 isConfigured
                   ? serverHost
-                    ? `已连接 · ${serverHost}`
+                    ? `已配置 · ${serverHost}`
                     : "连接已配置"
                   : "填写连接信息后即可同步"
               }}
@@ -284,7 +307,6 @@ async function sync() {
     <div v-if="!settings && isBusy" class="settings-panel">
       <div class="panel-top-bar">
         <div class="panel-heading">
-          <span class="panel-eyebrow">CONFIGURATION</span>
           <h3>连接信息</h3>
         </div>
       </div>
@@ -292,11 +314,22 @@ async function sync() {
         <LoadingState variant="form" label="正在读取连接配置…" :rows="4" compact />
       </div>
     </div>
-    <div v-else-if="settings" class="settings-panel">
+    <div v-else-if="settings && connection" class="settings-panel">
       <div class="panel-top-bar">
         <div class="panel-heading">
-          <span class="panel-eyebrow">CONFIGURATION</span>
           <h3>连接信息</h3>
+        </div>
+        <div class="sync-protocol-switch" role="group" aria-label="同步协议">
+          <button
+            v-for="option in protocols"
+            :key="option.id"
+            type="button"
+            :aria-pressed="protocol === option.id"
+            :disabled="isBusy"
+            @click="selectProtocol(option.id)"
+          >
+            {{ option.label }}
+          </button>
         </div>
       </div>
 
@@ -313,8 +346,11 @@ async function sync() {
               />
             </svg>
           </div>
-          <label for="sync-server-url" class="row-label">服务器地址</label>
+          <label :for="protocol === 'sftp' ? 'sync-host' : 'sync-server-url'" class="row-label">
+            {{ protocol === "sftp" ? "主机" : "服务器地址" }}
+          </label>
           <input
+            v-if="protocol === 'webdav'"
             id="sync-server-url"
             v-model="settings.webdav.serverUrl"
             type="url"
@@ -323,6 +359,38 @@ async function sync() {
             placeholder="https://example.com"
             autocapitalize="none"
             :spellcheck="false"
+            :disabled="isBusy"
+          />
+          <input
+            v-else
+            id="sync-host"
+            v-model="settings.sftp.host"
+            type="text"
+            inputmode="url"
+            required
+            placeholder="sftp.example.com"
+            autocapitalize="none"
+            :spellcheck="false"
+            :disabled="isBusy"
+          />
+        </div>
+
+        <div v-if="protocol === 'sftp'" class="ios-form-row">
+          <div class="row-leading-icon host-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="4" y="5" width="16" height="14" rx="2" />
+              <path stroke-linecap="round" d="M8 10l3 2-3 2m5 0h3" />
+            </svg>
+          </div>
+          <label for="sync-port" class="row-label">端口</label>
+          <input
+            id="sync-port"
+            v-model.number="settings.sftp.port"
+            type="number"
+            inputmode="numeric"
+            required
+            min="1"
+            max="65535"
             :disabled="isBusy"
           />
         </div>
@@ -341,7 +409,7 @@ async function sync() {
           <label for="sync-remote-path" class="row-label">远端目录</label>
           <input
             id="sync-remote-path"
-            v-model="settings.webdav.remotePath"
+            v-model="connection.remotePath"
             type="text"
             required
             placeholder="/StarRailTools/"
@@ -365,10 +433,10 @@ async function sync() {
           <label for="sync-username" class="row-label">用户名</label>
           <input
             id="sync-username"
-            v-model="settings.webdav.username"
+            v-model="connection.username"
             type="text"
             autocomplete="username"
-            placeholder="WebDAV 账号"
+            :placeholder="`${protocolLabel} 账号`"
             autocapitalize="none"
             :spellcheck="false"
             :disabled="isBusy"
@@ -386,10 +454,10 @@ async function sync() {
           <label for="sync-password" class="row-label">密码</label>
           <input
             id="sync-password"
-            v-model="settings.webdav.password"
+            v-model="connection.password"
             :type="showPassword ? 'text' : 'password'"
             autocomplete="current-password"
-            placeholder="WebDAV 密码或密钥"
+            :placeholder="protocol === 'sftp' ? 'SFTP 密码' : 'WebDAV 密码或密钥'"
             :disabled="isBusy"
           />
           <button
@@ -460,7 +528,7 @@ async function sync() {
         <div class="sheet-header-bar">
           <div class="sheet-title-text">
             <h3>使用指南与说明</h3>
-            <p>WebDAV 跨端同步与离线机制</p>
+            <p>WebDAV 与 SFTP 快照下载</p>
           </div>
           <button type="button" class="sheet-close-btn" @click="helpDrawerVisible = false">
             完成
@@ -474,14 +542,14 @@ async function sync() {
             <span class="step-badge">1</span>
             <div class="step-body">
               <strong>电脑端上传数据</strong>
-              <p>在桌面软件的「数据同步站」配置同一 WebDAV 服务器并点击「上传本地数据」。</p>
+              <p>在桌面软件的「数据同步站」配置 WebDAV 或 SFTP，并点击「上传本地数据」。</p>
             </div>
           </div>
           <div class="sheet-step-item">
             <span class="step-badge">2</span>
             <div class="step-body">
               <strong>手机端配置连接</strong>
-              <p>在下方填写相同的服务器地址与远端目录（如 /StarRailTools/），无需重复配队。</p>
+              <p>选择与电脑端相同的协议，填写服务器、远端目录和账号信息。</p>
             </div>
           </div>
           <div class="sheet-step-item">
@@ -609,9 +677,7 @@ async function sync() {
   margin: 4px 0 0;
   font-size: 13px;
   color: #64748b;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 /* 帮助折叠按钮 */
@@ -730,9 +796,9 @@ async function sync() {
   white-space: nowrap;
 }
 
-/* 通栏本地数据行：享有完整宽度，彻底杜绝换行与省略号截断 */
 .metrics-summary-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -888,15 +954,6 @@ async function sync() {
   flex-direction: column;
 }
 
-.panel-eyebrow {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #94a3b8;
-  font-family: -apple-system, BlinkMacSystemFont, "Bahnschrift", sans-serif;
-  line-height: 1.2;
-}
-
 .panel-heading h3 {
   margin: 2px 0 0 !important;
   font-size: 17px;
@@ -905,9 +962,46 @@ async function sync() {
   line-height: 1.25;
 }
 
+.sync-protocol-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 10px;
+  padding: 4px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f1f5f9;
+}
+
+.sync-protocol-switch button {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #475569;
+  font: inherit;
+  font-weight: 600;
+}
+
+.sync-protocol-switch button[aria-pressed="true"] {
+  border-color: #bfdbfe;
+  background: #fff;
+  color: #1e40af;
+}
+
+.sync-protocol-switch button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.sync-protocol-switch button:disabled {
+  opacity: 0.65;
+}
+
 /* iOS Grouped List 表单样式，显式消除全局 .settings-panel form 的 margin-top: 22px 影响 */
 .mobile-sync .settings-panel form.ios-grouped-list,
 .ios-grouped-list {
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 0 !important;
   margin-bottom: 0 !important;
   background: #ffffff;
@@ -1047,6 +1141,25 @@ async function sync() {
 .password-eye-btn svg {
   width: 20px;
   height: 20px;
+}
+
+@container mobile-content (max-width: 260px) {
+  .ios-form-row {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .ios-form-row .row-leading-icon {
+    display: none;
+  }
+
+  .ios-form-row:not(.last-row)::after {
+    left: 8px;
+  }
+
+  .ios-form-row .row-label {
+    width: 70px;
+  }
 }
 
 /* 底部安全提示 */

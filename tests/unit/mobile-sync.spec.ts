@@ -118,4 +118,43 @@ describe("MobileSync.vue", () => {
       expect(wrapper.text()).toContain("同步完成");
     });
   });
+
+  it("switches protocols, keeps separate credentials and downloads using SFTP", async () => {
+    const wrapper = mount(MobileSync);
+    await vi.waitFor(() => expect(wrapper.find("#sync-server-url").exists()).toBe(true));
+    const [webdav, sftp] = wrapper.findAll('[aria-label="同步协议"] button');
+    await wrapper.get(".password-eye-btn").trigger("click");
+    await sftp.trigger("click");
+    expect(sftp.attributes("aria-pressed")).toBe("true");
+    expect(wrapper.find("#sync-server-url").exists()).toBe(false);
+    expect(wrapper.get<HTMLInputElement>("#sync-port").element.value).toBe("22");
+    expect(wrapper.get("#sync-password").attributes("type")).toBe("password");
+    await wrapper.get("#sync-host").setValue("nas.example.com");
+    await wrapper.get("#sync-remote-path").setValue("StarRailTools");
+    await wrapper.get("#sync-username").setValue("reader");
+    await wrapper.get("#sync-password").setValue("sftp-password");
+    await webdav.trigger("click");
+    expect(wrapper.get<HTMLInputElement>("#sync-password").element.value).toBe(
+      baseSettings.webdav.password,
+    );
+    await sftp.trigger("click");
+    await wrapper.get(".sync-action-btn.primary").trigger("click");
+    await vi.waitFor(() => {
+      const payload = {
+        ...baseSettings,
+        protocol: "sftp",
+        sftp: {
+          host: "nas.example.com",
+          port: 22,
+          remotePath: "StarRailTools",
+          username: "reader",
+          password: "sftp-password",
+          privateKeyPath: "",
+        },
+      };
+      expect(syncApi.saveSettings).toHaveBeenCalledWith(payload);
+      expect(syncApi.download).toHaveBeenCalledWith(payload);
+      expect(wrapper.emitted("synced")).toBeTruthy();
+    });
+  });
 });
