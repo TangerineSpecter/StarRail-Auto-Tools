@@ -15,7 +15,7 @@ const snapshot: DirectReadSnapshot = {
   relics: 0,
   lightCones: 0,
   characters: 0,
-  protocolVersion: "reliquary-v25.0.0 / HSR-4.7",
+  protocolVersion: "reliquary-v26.0.0 / HSR-4.8",
   currentUid: null,
   incomingUid: null,
   requiresAccountSwitch: false,

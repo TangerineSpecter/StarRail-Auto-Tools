@@ -1,12 +1,12 @@
-# Bootstraps src-tauri/vendor/reliquary-archiver on Windows.
+﻿# Bootstraps src-tauri/vendor/reliquary-archiver on Windows.
 #
 # Resolution order (first hit wins):
 #   1. Already present at src-tauri/vendor/reliquary-archiver/Cargo.toml → skip.
-#   2. Local cached zip at vendor-cache/reliquary-archiver-v0.20.0-patched.zip
+#   2. Local cached zip at vendor-cache/reliquary-archiver-v0.21.0-patched.zip
 #      → Expand-Archive it.  This is the preferred, reproducible, offline-safe
 #      source of truth.  The cached zip ships inside the git repo so it does
 #      not depend on the upstream GitHub repo staying available.
-#   3. Fallback: clone the exact upstream tag (v0.20.0) from GitHub and apply
+#   3. Fallback: clone the exact upstream tag (v0.21.0) from GitHub and apply
 #      the two local patches that gate Win32 VERSION/ICON resource embedding
 #      behind a never-enabled Cargo feature.  Used only when the cached zip
 #      is missing (e.g. developer deleted it manually, or a fresh checkout
@@ -22,19 +22,19 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot\..
 
 $repoUrl    = 'https://github.com/IceDynamix/reliquary-archiver.git'
-$repoTag    = 'v0.20.0'
+$repoTag    = 'v0.21.0'
 $vendorDir  = 'src-tauri\vendor\reliquary-archiver'
 $markerFile = Join-Path $vendorDir 'Cargo.toml'
-$cacheZip   = 'vendor-cache\reliquary-archiver-v0.20.0-patched.zip'
-$tmpDir     = Join-Path $env:TEMP "reliquary-archiver-v0.20.0-$([guid]::NewGuid().ToString('N'))"
+$cacheZip   = 'vendor-cache\reliquary-archiver-v0.21.0-patched.zip'
+$tmpDir     = Join-Path $env:TEMP "reliquary-archiver-v0.21.0-$([guid]::NewGuid().ToString('N'))"
 
 # ---------------------------------------------------------------------------
 # 1. Already present → nothing to do
 # ---------------------------------------------------------------------------
 if (Test-Path $markerFile) {
     $existingManifest = Get-Content -Raw $markerFile
-    if (-not $existingManifest.Contains('tag = "v25.0.0"') -or -not $existingManifest.Contains('embed-winres')) {
-        throw "Existing $vendorDir is stale; move it aside and rerun bootstrap to use v0.20.0 / reliquary v25."
+    if (-not $existingManifest.Contains('tag = "v26.0.0"') -or -not $existingManifest.Contains('embed-winres')) {
+        throw "Existing $vendorDir is stale; move it aside and rerun bootstrap to use v0.21.0 / reliquary v26."
     }
     Write-Verbose "vendor/reliquary-archiver already present; skipping bootstrap."
     exit 0
@@ -84,12 +84,9 @@ if (Test-Path $gitDir) { Remove-Item -Recurse -Force $gitDir }
 $cargoToml = Join-Path $tmpDir 'Cargo.toml'
 $cargoContent = Get-Content -Raw $cargoToml
 
-# The v0.20.0 release tag still declares 0.19.0 in Cargo.toml.
-$oldPackageVersion = 'version = "0.19.0"'
-if (-not $cargoContent.Contains($oldPackageVersion)) {
-    throw 'Cargo.toml patching failed: expected upstream package version not found.'
+if (-not $cargoContent.Contains('version = "0.21.0"')) {
+    throw 'Cargo.toml validation failed: expected upstream package version 0.21.0 not found.'
 }
-$cargoContent = $cargoContent.Replace($oldPackageVersion, 'version = "0.20.0"')
 
 $oldWinres = @'
 [target.'cfg(windows)'.build-dependencies]
@@ -111,12 +108,12 @@ $cargoContent = $cargoContent.Replace($oldWinres, $newWinres)
 
 $oldFeatures = @'
 [features]
-default = ["pcap", "stream"]
+default = ["pcap", "stream", "warps"]
 gui = [
 '@
 $newFeatures = @'
 [features]
-default = ["pcap", "stream"]
+default = ["pcap", "stream", "warps"]
 # Never enabled by starrail-auto-tools.  See the winres comment in
 # [target.'cfg(windows)'.build-dependencies] for rationale.
 embed-winres = ["dep:winres"]
@@ -171,4 +168,4 @@ if (Test-Path $vendorDir) {
 }
 
 Write-Host 'vendor/reliquary-archiver bootstrap complete (from GitHub fallback).' -ForegroundColor Green
-Write-Host "  (hint: you can regenerate the offline cache with: cd src-tauri\vendor; Compress-Archive -Path reliquary-archiver -DestinationPath ..\..\vendor-cache\reliquary-archiver-v0.20.0-patched.zip -Force)"
+Write-Host "  (hint: you can regenerate the offline cache with: cd src-tauri\vendor; Compress-Archive -Path reliquary-archiver -DestinationPath ..\..\vendor-cache\reliquary-archiver-v0.21.0-patched.zip -Force)"

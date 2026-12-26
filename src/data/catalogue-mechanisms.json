@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "compilerVersion": "station-clauses-v2",
-  "dataVersion": "d39925d498735d21d705603db609b599304f784a980946e48d07c1f4e40faeca",
+  "dataVersion": "66ae7f568831ecdfd0952a3e1de657e169a79c2d512f447327e957bfbf988af0",
   "definitions": [
     {
       "sourceRef": "character:1001:ranks:1",
@@ -102698,7 +102698,7 @@
     },
     {
       "sourceRef": "character:1511:skills:21134318",
-      "sourceHash": "c626a2f724971c8012b06cad7013eba6f02d679bc2fb7927e01386a3371e2ede",
+      "sourceHash": "124da3fb7e3fcc2de4724cbfa3edd153992479002f5e3a1e1a42553062c119fe",
       "ownerId": "character:1511",
       "adoption": "adopted",
       "precision": "approximate",
@@ -106226,6 +106226,2766 @@
           "id": "character:1513:traces:1513210:clause:0",
           "start": 0,
           "end": 15,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:ranks:1",
+      "sourceHash": "499b23b06a240c69a1a73b479ea0a25675cfc41fb2604b435457b8b3c60fcd7e",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:ranks:1:clause:0",
+          "start": 0,
+          "end": 88,
+          "parameterRefs": [
+            "p2",
+            "p3"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:ranks:1:clause:1",
+          "start": 88,
+          "end": 142,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [
+            {
+              "value": 6,
+              "start": 101,
+              "end": 102,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:ranks:2",
+      "sourceHash": "8d397cf1f4bf4b8fd31bcfecde8df816d8fcfedaca1a4b7709578ca2638462c1",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:ranks:2:clause:0",
+          "start": 0,
+          "end": 29,
+          "parameterRefs": [],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:ranks:2:clause:1",
+          "start": 29,
+          "end": 123,
+          "parameterRefs": [
+            "p1",
+            "p2"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:ranks:3",
+      "sourceHash": "e72f1fdd860ce38013189a8dac47eba1cbf389b15f522c37406800f9e6d9b808",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:ranks:3:clause:0",
+          "start": 0,
+          "end": 16,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 2,
+              "start": 5,
+              "end": 6,
+              "unit": "number"
+            },
+            {
+              "value": 15,
+              "start": 12,
+              "end": 14,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:ranks:3:clause:1",
+          "start": 16,
+          "end": 32,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 2,
+              "start": 21,
+              "end": 22,
+              "unit": "number"
+            },
+            {
+              "value": 15,
+              "start": 28,
+              "end": 30,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:ranks:4",
+      "sourceHash": "c98570f251fd800be94a1c8fad3098d6f5a49467fe42f2fbcaa4c6e494b4d3b9",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:ranks:4:clause:0",
+          "start": 0,
+          "end": 58,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:ranks:5",
+      "sourceHash": "1d73d789b6e16af3b74260b9e3754e4df2ca294cc184f3019c3ae25cb2e50b5b",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:ranks:5:clause:0",
+          "start": 0,
+          "end": 17,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 2,
+              "start": 6,
+              "end": 7,
+              "unit": "number"
+            },
+            {
+              "value": 15,
+              "start": 13,
+              "end": 15,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:ranks:5:clause:1",
+          "start": 17,
+          "end": 33,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 1,
+              "start": 22,
+              "end": 23,
+              "unit": "number"
+            },
+            {
+              "value": 10,
+              "start": 29,
+              "end": 31,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:ranks:6",
+      "sourceHash": "23dd96b388e8cffe784b54bbeb4dbadf68b01a4e2a54bed9a9a572a7f4635b25",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:ranks:6:clause:0",
+          "start": 0,
+          "end": 58,
+          "parameterRefs": [
+            "p4"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:ranks:6:clause:1",
+          "start": 58,
+          "end": 115,
+          "parameterRefs": [
+            "p1",
+            "p2"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:ranks:6:clause:2",
+          "start": 115,
+          "end": 198,
+          "parameterRefs": [
+            "p3"
+          ],
+          "literals": [
+            {
+              "value": 1,
+              "start": 146,
+              "end": 147,
+              "unit": "number"
+            },
+            {
+              "value": 1,
+              "start": 160,
+              "end": 161,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:skills:21506798",
+      "sourceHash": "25a591ccc3faecb1b8762297b94f8b88843ed0ead0786cacc6b73f02ece2be71",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:skills:21532362",
+      "sourceHash": "d8fe4fa216087132996afcd8185bff8c2fa91df6fc72fcc214cf99e8cfa9c392",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:skills:21731952",
+      "sourceHash": "6c9c7e3df24584cc6e7bc0a3c2320df3a1f5c6b21be9283ba47bd858082cce84",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [],
+      "unusedParameters": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "sourceRef": "character:1514:skills:4791765",
+      "sourceHash": "51bef4e7b2a1a9fd0b798d82baba3b774a23af279d771b9b8fce6a52d82d86bd",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:skills:4791765:clause:0",
+          "start": 0,
+          "end": 38,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:skills:4791765:clause:1",
+          "start": 38,
+          "end": 117,
+          "parameterRefs": [
+            "p2"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:skills:4791765:clause:2",
+          "start": 117,
+          "end": 177,
+          "parameterRefs": [
+            "p3"
+          ],
+          "literals": [
+            {
+              "value": 6,
+              "start": 121,
+              "end": 122,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:skills:4791765:clause:3",
+          "start": 177,
+          "end": 205,
+          "parameterRefs": [],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:skills:4809201",
+      "sourceHash": "ce749d8b42053d7039295eef8310e6039339350fce85a7be42535d896dbfaba1",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:skills:4809201:clause:0",
+          "start": 0,
+          "end": 23,
+          "parameterRefs": [],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:skills:4834706",
+      "sourceHash": "dee7050361a6c8295edd6f2f9300ee739a973ea6f9c8bda106700e50cc64f734",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:skills:4834706:clause:0",
+          "start": 0,
+          "end": 103,
+          "parameterRefs": [
+            "p1",
+            "p2"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:skills:4834706:clause:1",
+          "start": 103,
+          "end": 227,
+          "parameterRefs": [
+            "p3"
+          ],
+          "literals": [
+            {
+              "value": 3,
+              "start": 118,
+              "end": 119,
+              "unit": "number"
+            },
+            {
+              "value": 3,
+              "start": 140,
+              "end": 141,
+              "unit": "number"
+            },
+            {
+              "value": 1,
+              "start": 148,
+              "end": 149,
+              "unit": "number"
+            },
+            {
+              "value": 1,
+              "start": 166,
+              "end": 167,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:skills:4834706:clause:2",
+          "start": 227,
+          "end": 238,
+          "parameterRefs": [],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:skills:4885272",
+      "sourceHash": "ab84432e2f1c5f94902d76b5367b31e81ddcf4943d12767a8ab50cb0fb314c16",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:skills:4885272:clause:0",
+          "start": 0,
+          "end": 43,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "selectedAbility",
+          "operations": [
+            {
+              "kind": "damage",
+              "target": "enemy",
+              "scaling": "attack",
+              "amount": {
+                "kind": "parameter",
+                "key": "p1"
+              },
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "仅执行本条明确的线性基础量；暴击、增益、状态触发、弹跳次数和期限尚未结算。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:skills:4910908",
+      "sourceHash": "d3477e2c0891ba69ecfdd6bab2d2bb923affb555264c28164a151c6449a075cb",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:skills:4910908:clause:0",
+          "start": 0,
+          "end": 94,
+          "parameterRefs": [
+            "p1",
+            "p2"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:skills:5059559",
+      "sourceHash": "e08b4cb07eb350b48d2bb0e362b5c9a3988acb5e33a31fd2d6c8c69638733179",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:skills:5059559:clause:0",
+          "start": 0,
+          "end": 11,
+          "parameterRefs": [],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:skills:5059559:clause:1",
+          "start": 11,
+          "end": 103,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 1,
+              "start": 49,
+              "end": 50,
+              "unit": "number"
+            },
+            {
+              "value": 1,
+              "start": 86,
+              "end": 87,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:skills:5059559:clause:2",
+          "start": 103,
+          "end": 218,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 1,
+              "start": 141,
+              "end": 142,
+              "unit": "number"
+            },
+            {
+              "value": 1,
+              "start": 185,
+              "end": 186,
+              "unit": "number"
+            },
+            {
+              "value": 1,
+              "start": 204,
+              "end": 205,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:skills:5059559:clause:3",
+          "start": 218,
+          "end": 332,
+          "parameterRefs": [
+            "p1",
+            "p2"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:skills:5085070",
+      "sourceHash": "c0b2a36628e6771db249db4b7c1c6e9089bbacac0e36d7b4b0042a80086399c1",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:skills:5085070:clause:0",
+          "start": 0,
+          "end": 30,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:skills:5085070:clause:1",
+          "start": 30,
+          "end": 65,
+          "parameterRefs": [],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:skills:5085070:clause:2",
+          "start": 65,
+          "end": 190,
+          "parameterRefs": [
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:skills:5159208",
+      "sourceHash": "e748bc67373d864c2eda2db096527a0a2754827dbc5e31dac2c12727492e456a",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:skills:5159208:clause:0",
+          "start": 0,
+          "end": 21,
+          "parameterRefs": [
+            "p3"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:skills:5159208:clause:1",
+          "start": 21,
+          "end": 151,
+          "parameterRefs": [
+            "p5",
+            "p1",
+            "p2"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:skills:5159208:clause:2",
+          "start": 151,
+          "end": 208,
+          "parameterRefs": [],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": [
+        "p4"
+      ]
+    },
+    {
+      "sourceRef": "character:1514:traces:1514101",
+      "sourceHash": "e4106f1d9ddfa67ed16e4a7d628237e4e6f4f3f181eaeffc02c8f5e696afbc19",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:traces:1514101:clause:0",
+          "start": 0,
+          "end": 73,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [
+            {
+              "value": 1,
+              "start": 2,
+              "end": 3,
+              "unit": "number"
+            },
+            {
+              "value": 1,
+              "start": 21,
+              "end": 22,
+              "unit": "number"
+            },
+            {
+              "value": 2,
+              "start": 66,
+              "end": 67,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:traces:1514101:clause:1",
+          "start": 73,
+          "end": 114,
+          "parameterRefs": [
+            "p2"
+          ],
+          "literals": [
+            {
+              "value": 2,
+              "start": 75,
+              "end": 76,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:traces:1514102",
+      "sourceHash": "5ddbed9ef53b6a681d99592e1a496b0a44f61bbe9295c71e05b3f2bd1c40088c",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:traces:1514102:clause:0",
+          "start": 0,
+          "end": 29,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1514:traces:1514102:clause:1",
+          "start": 29,
+          "end": 126,
+          "parameterRefs": [
+            "p2",
+            "p3"
+          ],
+          "literals": [
+            {
+              "value": 1,
+              "start": 49,
+              "end": 50,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:traces:1514103",
+      "sourceHash": "60b08d1bb17658dbee13e941eabb2f79debc0b5ccc1266d09bd496946bad8e39",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:traces:1514103:clause:0",
+          "start": 0,
+          "end": 53,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [
+            {
+              "value": 1,
+              "start": 50,
+              "end": 51,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:traces:1514201",
+      "sourceHash": "a23349bf3b00a73f9b49f0925c2852916cfcf57829dde3cd7c98cd1568a1a542",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:traces:1514201:clause:0",
+          "start": 0,
+          "end": 15,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:traces:1514202",
+      "sourceHash": "930f5d3e90d235cf175b3d64847a170556b499a624c7e589ec6d45d20ba5dc2b",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:traces:1514202:clause:0",
+          "start": 0,
+          "end": 19,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:traces:1514203",
+      "sourceHash": "696b3b338effbe51f4f517c3367d872fd16246375f7de3ae6f88c8479d5c416c",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:traces:1514203:clause:0",
+          "start": 0,
+          "end": 15,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:traces:1514204",
+      "sourceHash": "fff8d1eac6c1910698820a62334cb2f4a5e77aefc85f5b87a33e2c37a15649ee",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:traces:1514204:clause:0",
+          "start": 0,
+          "end": 14,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:traces:1514205",
+      "sourceHash": "65f0c0a3d2a9ea573831cd50c8d35035efa63a14227eeddab905e74bc02f6792",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:traces:1514205:clause:0",
+          "start": 0,
+          "end": 15,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:traces:1514206",
+      "sourceHash": "a7a7309a34a8448d4cf1ae8f3ed564bddb60895bf5ad48fd7370aad06c404086",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:traces:1514206:clause:0",
+          "start": 0,
+          "end": 19,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:traces:1514207",
+      "sourceHash": "3dbca7744d01cb47ad78883922339e27b4f0c7b5bda0caf445ce9a8fe9d5e460",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:traces:1514207:clause:0",
+          "start": 0,
+          "end": 15,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:traces:1514208",
+      "sourceHash": "1feba4e0a89b03c789e2de3a8ec8e48e4c93353da96b585e46be4ec350f4a9e1",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:traces:1514208:clause:0",
+          "start": 0,
+          "end": 14,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:traces:1514209",
+      "sourceHash": "d9384f20604a0f7a1a5cb8e9c05b169026882c0e70c6f8f13e87a79d97aee3d4",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:traces:1514209:clause:0",
+          "start": 0,
+          "end": 19,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1514:traces:1514210",
+      "sourceHash": "ef4a30330d9f5ee419ce676f9efb7330b871eb29b513a4d3ca51a2aa551d033b",
+      "ownerId": "character:1514",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1514:traces:1514210:clause:0",
+          "start": 0,
+          "end": 15,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:ranks:1",
+      "sourceHash": "fe37af49b4904883bf3b6091b62c082bd791e68314cd349d80da04097d9615a0",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:ranks:1:clause:0",
+          "start": 0,
+          "end": 82,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [
+            {
+              "value": 1,
+              "start": 44,
+              "end": 45,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:ranks:1:clause:1",
+          "start": 82,
+          "end": 114,
+          "parameterRefs": [
+            "p2"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:ranks:2",
+      "sourceHash": "8b9a50b41e727cc9e41dd65cde5676fc91d0f1cd4852b3e5392eaa7519e2c854",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:ranks:2:clause:0",
+          "start": 0,
+          "end": 52,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:ranks:2:clause:1",
+          "start": 52,
+          "end": 118,
+          "parameterRefs": [
+            "p2",
+            "p3"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:ranks:3",
+      "sourceHash": "ed2cced29ee1c96205a8264608207ea62e66971566cff80f06b14fefd8225b55",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:ranks:3:clause:0",
+          "start": 0,
+          "end": 16,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 2,
+              "start": 5,
+              "end": 6,
+              "unit": "number"
+            },
+            {
+              "value": 15,
+              "start": 12,
+              "end": 14,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:ranks:3:clause:1",
+          "start": 16,
+          "end": 32,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 2,
+              "start": 21,
+              "end": 22,
+              "unit": "number"
+            },
+            {
+              "value": 15,
+              "start": 28,
+              "end": 30,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:ranks:4",
+      "sourceHash": "112127e6adffa8e512d664c5793a82268ab872fc21647060e580f5e12a78081f",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:ranks:4:clause:0",
+          "start": 0,
+          "end": 74,
+          "parameterRefs": [
+            "p2",
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:ranks:5",
+      "sourceHash": "70cb94efb31db160a933083259907c5e1b818f889d703452ec04dc1d645ad3e5",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:ranks:5:clause:0",
+          "start": 0,
+          "end": 17,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 2,
+              "start": 6,
+              "end": 7,
+              "unit": "number"
+            },
+            {
+              "value": 15,
+              "start": 13,
+              "end": 15,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:ranks:5:clause:1",
+          "start": 17,
+          "end": 33,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 1,
+              "start": 22,
+              "end": 23,
+              "unit": "number"
+            },
+            {
+              "value": 10,
+              "start": 29,
+              "end": 31,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:ranks:6",
+      "sourceHash": "5bc1941e778e29fb8c66cc6155f969300585b9a96ad4ab30b274709051728bbd",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:ranks:6:clause:0",
+          "start": 0,
+          "end": 42,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:ranks:6:clause:1",
+          "start": 42,
+          "end": 100,
+          "parameterRefs": [
+            "p2",
+            "p3"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:ranks:6:clause:2",
+          "start": 100,
+          "end": 130,
+          "parameterRefs": [
+            "p4"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:skills:21504696",
+      "sourceHash": "361badbf7e57dcd3736cee997c378c7571af0ba6b05303ef23d855bb27d11d45",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:skills:21504696:clause:0",
+          "start": 0,
+          "end": 88,
+          "parameterRefs": [
+            "p1",
+            "p2"
+          ],
+          "literals": [],
+          "activation": "selectedAbility",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "该条款含多个倍率；尚需拆分目标、分段命中或额外乘区，避免仅执行首个倍率。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:skills:21513863",
+      "sourceHash": "b6f8a3cd118cf372f4b4e7054930fb8d40e5a416c4eefdc426b8f8e2e537438e",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:skills:4786527",
+      "sourceHash": "b00937c96a43b8c205e1e7fcbb9ac82e7a07f324c8684f0a7aef5b620d27946f",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:skills:4786527:clause:0",
+          "start": 0,
+          "end": 23,
+          "parameterRefs": [],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:skills:4806272",
+      "sourceHash": "6df3ad1d5247fd5924d67d82c05790583dcfc917d1c9b5f9da99feddd2b2a43c",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:skills:4806272:clause:0",
+          "start": 0,
+          "end": 101,
+          "parameterRefs": [
+            "p1",
+            "p2"
+          ],
+          "literals": [
+            {
+              "value": 1,
+              "start": 15,
+              "end": 16,
+              "unit": "number"
+            },
+            {
+              "value": 1,
+              "start": 99,
+              "end": 100,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:skills:4806272:clause:1",
+          "start": 101,
+          "end": 125,
+          "parameterRefs": [
+            "p3"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:skills:4844919",
+      "sourceHash": "7a79b3277659db9f27b739e612be3b6c60543c97d5ee399dd7717372b83a8b89",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:skills:4844919:clause:0",
+          "start": 0,
+          "end": 43,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "selectedAbility",
+          "operations": [
+            {
+              "kind": "damage",
+              "target": "allEnemies",
+              "scaling": "attack",
+              "amount": {
+                "kind": "parameter",
+                "key": "p1"
+              },
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "仅执行本条明确的线性基础量；暴击、增益、状态触发、弹跳次数和期限尚未结算。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:skills:4911853",
+      "sourceHash": "94bf805882a004c9f4e08158102dc0237a74b64696451a406bdfd093e66aeb3a",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:skills:4911853:clause:0",
+          "start": 0,
+          "end": 115,
+          "parameterRefs": [
+            "p1",
+            "p3",
+            "p2"
+          ],
+          "literals": [
+            {
+              "value": 1,
+              "start": 113,
+              "end": 114,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:skills:5072050",
+      "sourceHash": "cffe566194f12652a5fbe0af5eb37ec85a145602f0294a8b8fc992186caac2a7",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:skills:5072050:clause:0",
+          "start": 0,
+          "end": 10,
+          "parameterRefs": [],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:skills:5072050:clause:1",
+          "start": 10,
+          "end": 91,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 1,
+              "start": 48,
+              "end": 49,
+              "unit": "number"
+            },
+            {
+              "value": 1,
+              "start": 83,
+              "end": 84,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:skills:5072050:clause:2",
+          "start": 91,
+          "end": 124,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 1,
+              "start": 110,
+              "end": 111,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:skills:5072050:clause:3",
+          "start": 124,
+          "end": 216,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 1,
+              "start": 162,
+              "end": 163,
+              "unit": "number"
+            },
+            {
+              "value": 1,
+              "start": 199,
+              "end": 200,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:skills:5072050:clause:4",
+          "start": 216,
+          "end": 255,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:skills:5103435",
+      "sourceHash": "2d2e595aeb05381fa2b1854cecc5e21eed9276963de7b898b78990d901df121b",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:skills:5103435:clause:0",
+          "start": 0,
+          "end": 35,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 1,
+              "start": 19,
+              "end": 20,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": [
+        "p1"
+      ]
+    },
+    {
+      "sourceRef": "character:1515:skills:5123325",
+      "sourceHash": "43ded24992a37e387808dd79404587848bf17f6764627bea7cfb583782da8820",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:skills:5123325:clause:0",
+          "start": 0,
+          "end": 45,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "selectedAbility",
+          "operations": [
+            {
+              "kind": "damage",
+              "target": "enemy",
+              "scaling": "attack",
+              "amount": {
+                "kind": "parameter",
+                "key": "p1"
+              },
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "仅执行本条明确的线性基础量；暴击、增益、状态触发、弹跳次数和期限尚未结算。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:skills:5144722",
+      "sourceHash": "51127b363d9dcec445b05cd98f7f19e8bdd4279b1cfebb6635b58c571109b388",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:skills:5144722:clause:0",
+          "start": 0,
+          "end": 49,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:skills:5144722:clause:1",
+          "start": 49,
+          "end": 86,
+          "parameterRefs": [
+            "p2"
+          ],
+          "literals": [
+            {
+              "value": 1,
+              "start": 84,
+              "end": 85,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:skills:5144722:clause:2",
+          "start": 86,
+          "end": 194,
+          "parameterRefs": [
+            "p3",
+            "p4"
+          ],
+          "literals": [
+            {
+              "value": 1,
+              "start": 154,
+              "end": 155,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:traces:1515101",
+      "sourceHash": "1a34fb594d871774dd3460ada32aac4951ee4507db76bb623359cd36bddbe468",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:traces:1515101:clause:0",
+          "start": 0,
+          "end": 25,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "character:1515:traces:1515101:clause:1",
+          "start": 25,
+          "end": 121,
+          "parameterRefs": [
+            "p2",
+            "p3",
+            "p4",
+            "p5"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:traces:1515102",
+      "sourceHash": "e1366eac93aa4c10e0848b844909dad245fae7c58b0b684d4a92df0728135fae",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:traces:1515102:clause:0",
+          "start": 0,
+          "end": 32,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:traces:1515103",
+      "sourceHash": "d2a7c5b1aaadb7daa7ae819916f13b582de94a7f41be2e54ac19802e16d8bf8f",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:traces:1515103:clause:0",
+          "start": 0,
+          "end": 78,
+          "parameterRefs": [
+            "p2",
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:traces:1515201",
+      "sourceHash": "bd547f4189c92aebb4b800473eb6df9b57dbf5ac67c2b331d3a4af00d53eb678",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:traces:1515201:clause:0",
+          "start": 0,
+          "end": 20,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:traces:1515202",
+      "sourceHash": "0c920f5996b53d1d7fc714cbbb9ffd6df17fa2002833d06992bc8aa59d7938ba",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:traces:1515202:clause:0",
+          "start": 0,
+          "end": 15,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:traces:1515203",
+      "sourceHash": "f3cc60189458c09db55002bf48b62a11baa661b27b9bf3c530b5a96dfe11f6fd",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:traces:1515203:clause:0",
+          "start": 0,
+          "end": 20,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:traces:1515204",
+      "sourceHash": "51a8d3fb24792fd20e226098220868d884f694318aa5911f55344269ebd3b377",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:traces:1515204:clause:0",
+          "start": 0,
+          "end": 14,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:traces:1515205",
+      "sourceHash": "38d2e6703151cba5284cc7b58b01dd1d763723bce43f827f1c40791eca279b69",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:traces:1515205:clause:0",
+          "start": 0,
+          "end": 20,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:traces:1515206",
+      "sourceHash": "7c13dec8dc406c92306b5efafb28a813bcf34c80240e80690c39e73d2ddf92e3",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:traces:1515206:clause:0",
+          "start": 0,
+          "end": 15,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:traces:1515207",
+      "sourceHash": "bb9837ac992be286807bdc1201e2a61448c830451ba41c78505cf4718df6e9a4",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:traces:1515207:clause:0",
+          "start": 0,
+          "end": 20,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:traces:1515208",
+      "sourceHash": "2c8dd47b273abd44588f3dc8a83121c4f74185db6310a158846cec33a2282f33",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:traces:1515208:clause:0",
+          "start": 0,
+          "end": 14,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:traces:1515209",
+      "sourceHash": "2f023b383f6ba051181dc349e65116987a7bdb08c71524ec184fd577ba10cece",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:traces:1515209:clause:0",
+          "start": 0,
+          "end": 15,
+          "parameterRefs": [
+            "p1"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "character:1515:traces:1515210",
+      "sourceHash": "6ec3a25fd958921b83667346b80223fa095f9e6054ccd85ba75f2b24d98f2ca8",
+      "ownerId": "character:1515",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "character:1515:traces:1515210:clause:0",
+          "start": 0,
+          "end": 20,
           "parameterRefs": [
             "p1"
           ],
@@ -127014,6 +129774,187 @@
       "unusedParameters": []
     },
     {
+      "sourceRef": "lightcone:23066:skill:23066",
+      "sourceHash": "14376aae7cb073e2ba1f0e8179e8267e8d1aacf3f414068c101714317fdd742d",
+      "ownerId": "lightcone:23066",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "lightcone:23066:skill:23066:clause:0",
+          "start": 0,
+          "end": 59,
+          "parameterRefs": [
+            "p1",
+            "p5"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "lightcone:23066:skill:23066:clause:1",
+          "start": 59,
+          "end": 83,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 2,
+              "start": 78,
+              "end": 79,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "lightcone:23066:skill:23066:clause:2",
+          "start": 83,
+          "end": 120,
+          "parameterRefs": [
+            "p2"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "lightcone:23066:skill:23066:clause:3",
+          "start": 120,
+          "end": 151,
+          "parameterRefs": [],
+          "literals": [
+            {
+              "value": 3,
+              "start": 146,
+              "end": 147,
+              "unit": "number"
+            }
+          ],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "lightcone:23066:skill:23066:clause:4",
+          "start": 151,
+          "end": 201,
+          "parameterRefs": [
+            "p3"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        },
+        {
+          "id": "lightcone:23066:skill:23066:clause:5",
+          "start": 201,
+          "end": 267,
+          "parameterRefs": [
+            "p4"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "lightcone:23067:skill:23067",
+      "sourceHash": "f8db8a18d4bd3eefa778a3b5c23a55da6977e6e2fc9d72503b6bf46acd69a317",
+      "ownerId": "lightcone:23067",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [
+        {
+          "id": "lightcone:23067:skill:23067:clause:0",
+          "start": 0,
+          "end": 133,
+          "parameterRefs": [
+            "p1",
+            "p2",
+            "p3",
+            "p4"
+          ],
+          "literals": [],
+          "activation": "unresolvedCondition",
+          "operations": [
+            {
+              "kind": "unsupported",
+              "target": "self",
+              "scaling": "flat",
+              "repeats": 1,
+              "decay": 1,
+              "strategy": "direct",
+              "limitation": "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+            }
+          ]
+        }
+      ],
+      "unusedParameters": []
+    },
+    {
       "sourceRef": "lightcone:24000:skill:24000",
       "sourceHash": "64d09295818a100a34158357efc03b7d15000e5f74ce759df9e5335f1daf112d",
       "ownerId": "lightcone:24000",
@@ -129911,6 +132852,24 @@
           ]
         }
       ],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "relic:135:set:2",
+      "sourceHash": "35480758b9fa85699e429cf7b640ad8fc4363cd8554ad563d1cedbb0d327d915",
+      "ownerId": "relic:135",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [],
+      "unusedParameters": []
+    },
+    {
+      "sourceRef": "relic:135:set:4",
+      "sourceHash": "f79305bf0b82a6b69092fb748197a5e43e58c579f78dba4296389e4eb23e4e35",
+      "ownerId": "relic:135",
+      "adoption": "adopted",
+      "precision": "approximate",
+      "clauses": [],
       "unusedParameters": []
     },
     {

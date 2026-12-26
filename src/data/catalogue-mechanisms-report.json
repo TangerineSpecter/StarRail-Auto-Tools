@@ -1,7 +1,7 @@
 {
   "compilerVersion": "station-clauses-v2",
-  "dataVersion": "d39925d498735d21d705603db609b599304f784a980946e48d07c1f4e40faeca",
-  "abilities": 3040,
+  "dataVersion": "66ae7f568831ecdfd0952a3e1de657e169a79c2d512f447327e957bfbf988af0",
+  "abilities": 3103,
   "missingDescriptions": [
     "character:1220:skills:784534",
     "character:1308:skills:154711",
@@ -20,8 +20,14 @@
     "character:1507:skills:732224",
     "character:1509:skills:33455665",
     "character:1510:skills:20747402",
+    "character:1514:skills:21506798",
+    "character:1514:skills:21532362",
+    "character:1514:skills:21731952",
+    "character:1515:skills:21513863",
     "character:8007:skills:22171140",
     "character:8008:skills:20190599",
+    "relic:135:set:2",
+    "relic:135:set:4",
     "summon:1402:servant:servant-traces:13331530",
     "summon:1402:servant:servant-traces:13573671",
     "summon:1407:servant:servant-skills:4397470",
@@ -41,9 +47,9 @@
     "summon:8008:servant:servant-traces:15862105",
     "summon:8008:servant:servant-traces:16146253"
   ],
-  "clauses": 4424,
-  "executableClauses": 150,
-  "executableAbilities": 143,
+  "clauses": 4520,
+  "executableClauses": 153,
+  "executableAbilities": 146,
   "primaryAbilitiesWithoutExecution": [
     "character:1003:skills:481496",
     "character:1004:skills:796398",
@@ -257,6 +263,16 @@
     "character:1512:skills:3813281",
     "character:1513:skills:3763671",
     "character:1513:skills:3981092",
+    "character:1514:skills:21506798",
+    "character:1514:skills:21532362",
+    "character:1514:skills:21731952",
+    "character:1514:skills:4834706",
+    "character:1514:skills:4910908",
+    "character:1514:skills:5159208",
+    "character:1515:skills:21504696",
+    "character:1515:skills:21513863",
+    "character:1515:skills:4911853",
+    "character:1515:skills:5144722",
     "character:8001:skills:218350",
     "character:8001:skills:649296",
     "character:8002:skills:380851",
@@ -25377,6 +25393,647 @@
       ]
     },
     {
+      "ownerId": "character:1514",
+      "sourceKind": "character",
+      "abilities": 30,
+      "clauses": 47,
+      "executableClauses": 1,
+      "limitations": [
+        {
+          "sourceRef": "character:1514:ranks:1",
+          "clauseId": "character:1514:ranks:1:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:ranks:1",
+          "clauseId": "character:1514:ranks:1:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:ranks:2",
+          "clauseId": "character:1514:ranks:2:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:ranks:2",
+          "clauseId": "character:1514:ranks:2:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:ranks:3",
+          "clauseId": "character:1514:ranks:3:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:ranks:3",
+          "clauseId": "character:1514:ranks:3:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:ranks:4",
+          "clauseId": "character:1514:ranks:4:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:ranks:5",
+          "clauseId": "character:1514:ranks:5:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:ranks:5",
+          "clauseId": "character:1514:ranks:5:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:ranks:6",
+          "clauseId": "character:1514:ranks:6:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:ranks:6",
+          "clauseId": "character:1514:ranks:6:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:ranks:6",
+          "clauseId": "character:1514:ranks:6:clause:2",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:4791765",
+          "clauseId": "character:1514:skills:4791765:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:4791765",
+          "clauseId": "character:1514:skills:4791765:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:4791765",
+          "clauseId": "character:1514:skills:4791765:clause:2",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:4791765",
+          "clauseId": "character:1514:skills:4791765:clause:3",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:4809201",
+          "clauseId": "character:1514:skills:4809201:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:4834706",
+          "clauseId": "character:1514:skills:4834706:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:4834706",
+          "clauseId": "character:1514:skills:4834706:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:4834706",
+          "clauseId": "character:1514:skills:4834706:clause:2",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:4885272",
+          "clauseId": "character:1514:skills:4885272:clause:0",
+          "reasons": [
+            "仅执行本条明确的线性基础量；暴击、增益、状态触发、弹跳次数和期限尚未结算。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:4910908",
+          "clauseId": "character:1514:skills:4910908:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:5059559",
+          "clauseId": "character:1514:skills:5059559:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:5059559",
+          "clauseId": "character:1514:skills:5059559:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:5059559",
+          "clauseId": "character:1514:skills:5059559:clause:2",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:5059559",
+          "clauseId": "character:1514:skills:5059559:clause:3",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:5085070",
+          "clauseId": "character:1514:skills:5085070:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:5085070",
+          "clauseId": "character:1514:skills:5085070:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:5085070",
+          "clauseId": "character:1514:skills:5085070:clause:2",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:5159208",
+          "clauseId": "character:1514:skills:5159208:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:5159208",
+          "clauseId": "character:1514:skills:5159208:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:skills:5159208",
+          "clauseId": "character:1514:skills:5159208:clause:2",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514101",
+          "clauseId": "character:1514:traces:1514101:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514101",
+          "clauseId": "character:1514:traces:1514101:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514102",
+          "clauseId": "character:1514:traces:1514102:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514102",
+          "clauseId": "character:1514:traces:1514102:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514103",
+          "clauseId": "character:1514:traces:1514103:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514201",
+          "clauseId": "character:1514:traces:1514201:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514202",
+          "clauseId": "character:1514:traces:1514202:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514203",
+          "clauseId": "character:1514:traces:1514203:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514204",
+          "clauseId": "character:1514:traces:1514204:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514205",
+          "clauseId": "character:1514:traces:1514205:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514206",
+          "clauseId": "character:1514:traces:1514206:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514207",
+          "clauseId": "character:1514:traces:1514207:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514208",
+          "clauseId": "character:1514:traces:1514208:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514209",
+          "clauseId": "character:1514:traces:1514209:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1514:traces:1514210",
+          "clauseId": "character:1514:traces:1514210:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        }
+      ]
+    },
+    {
+      "ownerId": "character:1515",
+      "sourceKind": "character",
+      "abilities": 29,
+      "clauses": 42,
+      "executableClauses": 2,
+      "limitations": [
+        {
+          "sourceRef": "character:1515:ranks:1",
+          "clauseId": "character:1515:ranks:1:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:ranks:1",
+          "clauseId": "character:1515:ranks:1:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:ranks:2",
+          "clauseId": "character:1515:ranks:2:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:ranks:2",
+          "clauseId": "character:1515:ranks:2:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:ranks:3",
+          "clauseId": "character:1515:ranks:3:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:ranks:3",
+          "clauseId": "character:1515:ranks:3:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:ranks:4",
+          "clauseId": "character:1515:ranks:4:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:ranks:5",
+          "clauseId": "character:1515:ranks:5:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:ranks:5",
+          "clauseId": "character:1515:ranks:5:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:ranks:6",
+          "clauseId": "character:1515:ranks:6:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:ranks:6",
+          "clauseId": "character:1515:ranks:6:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:ranks:6",
+          "clauseId": "character:1515:ranks:6:clause:2",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:21504696",
+          "clauseId": "character:1515:skills:21504696:clause:0",
+          "reasons": [
+            "该条款含多个倍率；尚需拆分目标、分段命中或额外乘区，避免仅执行首个倍率。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:4786527",
+          "clauseId": "character:1515:skills:4786527:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:4806272",
+          "clauseId": "character:1515:skills:4806272:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:4806272",
+          "clauseId": "character:1515:skills:4806272:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:4844919",
+          "clauseId": "character:1515:skills:4844919:clause:0",
+          "reasons": [
+            "仅执行本条明确的线性基础量；暴击、增益、状态触发、弹跳次数和期限尚未结算。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:4911853",
+          "clauseId": "character:1515:skills:4911853:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:5072050",
+          "clauseId": "character:1515:skills:5072050:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:5072050",
+          "clauseId": "character:1515:skills:5072050:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:5072050",
+          "clauseId": "character:1515:skills:5072050:clause:2",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:5072050",
+          "clauseId": "character:1515:skills:5072050:clause:3",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:5072050",
+          "clauseId": "character:1515:skills:5072050:clause:4",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:5103435",
+          "clauseId": "character:1515:skills:5103435:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:5123325",
+          "clauseId": "character:1515:skills:5123325:clause:0",
+          "reasons": [
+            "仅执行本条明确的线性基础量；暴击、增益、状态触发、弹跳次数和期限尚未结算。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:5144722",
+          "clauseId": "character:1515:skills:5144722:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:5144722",
+          "clauseId": "character:1515:skills:5144722:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:skills:5144722",
+          "clauseId": "character:1515:skills:5144722:clause:2",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515101",
+          "clauseId": "character:1515:traces:1515101:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515101",
+          "clauseId": "character:1515:traces:1515101:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515102",
+          "clauseId": "character:1515:traces:1515102:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515103",
+          "clauseId": "character:1515:traces:1515103:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515201",
+          "clauseId": "character:1515:traces:1515201:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515202",
+          "clauseId": "character:1515:traces:1515202:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515203",
+          "clauseId": "character:1515:traces:1515203:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515204",
+          "clauseId": "character:1515:traces:1515204:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515205",
+          "clauseId": "character:1515:traces:1515205:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515206",
+          "clauseId": "character:1515:traces:1515206:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515207",
+          "clauseId": "character:1515:traces:1515207:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515208",
+          "clauseId": "character:1515:traces:1515208:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515209",
+          "clauseId": "character:1515:traces:1515209:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "character:1515:traces:1515210",
+          "clauseId": "character:1515:traces:1515210:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        }
+      ]
+    },
+    {
       "ownerId": "character:8001",
       "sourceKind": "character",
       "abilities": 27,
@@ -31922,6 +32579,73 @@
       ]
     },
     {
+      "ownerId": "lightcone:23066",
+      "sourceKind": "lightCone",
+      "abilities": 1,
+      "clauses": 6,
+      "executableClauses": 0,
+      "limitations": [
+        {
+          "sourceRef": "lightcone:23066:skill:23066",
+          "clauseId": "lightcone:23066:skill:23066:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "lightcone:23066:skill:23066",
+          "clauseId": "lightcone:23066:skill:23066:clause:1",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "lightcone:23066:skill:23066",
+          "clauseId": "lightcone:23066:skill:23066:clause:2",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "lightcone:23066:skill:23066",
+          "clauseId": "lightcone:23066:skill:23066:clause:3",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "lightcone:23066:skill:23066",
+          "clauseId": "lightcone:23066:skill:23066:clause:4",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        },
+        {
+          "sourceRef": "lightcone:23066:skill:23066",
+          "clauseId": "lightcone:23066:skill:23066:clause:5",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        }
+      ]
+    },
+    {
+      "ownerId": "lightcone:23067",
+      "sourceKind": "lightCone",
+      "abilities": 1,
+      "clauses": 1,
+      "executableClauses": 0,
+      "limitations": [
+        {
+          "sourceRef": "lightcone:23067:skill:23067",
+          "clauseId": "lightcone:23067:skill:23067:clause:0",
+          "reasons": [
+            "尚未编译该条款的解锁、条件或事件门控；保留参数与原文位置，不作为无条件效果执行。"
+          ]
+        }
+      ]
+    },
+    {
       "ownerId": "lightcone:24000",
       "sourceKind": "lightCone",
       "abilities": 1,
@@ -32968,6 +33692,14 @@
           ]
         }
       ]
+    },
+    {
+      "ownerId": "relic:135",
+      "sourceKind": "relic",
+      "abilities": 2,
+      "clauses": 0,
+      "executableClauses": 0,
+      "limitations": []
     },
     {
       "ownerId": "relic:301",

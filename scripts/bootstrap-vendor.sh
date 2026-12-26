@@ -3,11 +3,11 @@
 #
 # Resolution order (first hit wins):
 #   1. Already present at src-tauri/vendor/reliquary-archiver/Cargo.toml → skip.
-#   2. Local cached zip at vendor-cache/reliquary-archiver-v0.20.0-patched.zip
+#   2. Local cached zip at vendor-cache/reliquary-archiver-v0.21.0-patched.zip
 #      → unpack it.  This is the preferred, reproducible, offline-safe source
 #      of truth.  The cached zip ships inside the git repo so it does not
 #      depend on the upstream GitHub repo staying available.
-#   3. Fallback: clone the exact upstream tag (v0.20.0) from GitHub and apply
+#   3. Fallback: clone the exact upstream tag (v0.21.0) from GitHub and apply
 #      the two local patches that gate Win32 VERSION/ICON resource embedding
 #      behind a never-enabled Cargo feature.  Used only when the cached zip
 #      is missing (e.g. developer deleted it manually, or a fresh checkout
@@ -22,19 +22,19 @@ project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$project_dir"
 
 repo_url="https://github.com/IceDynamix/reliquary-archiver.git"
-repo_tag="v0.20.0"
+repo_tag="v0.21.0"
 vendor_dir="src-tauri/vendor/reliquary-archiver"
 marker_file="$vendor_dir/Cargo.toml"
-cache_zip="vendor-cache/reliquary-archiver-v0.20.0-patched.zip"
-tmp_dir="$(mktemp -d -t reliquary-archiver-v0.20.0.XXXXXX)"
+cache_zip="vendor-cache/reliquary-archiver-v0.21.0-patched.zip"
+tmp_dir="$(mktemp -d -t reliquary-archiver-v0.21.0.XXXXXX)"
 trap 'rm -rf "$tmp_dir"' EXIT
 
 # ---------------------------------------------------------------------------
 # 1. Already present → nothing to do
 # ---------------------------------------------------------------------------
 if [ -f "$marker_file" ]; then
-    if ! grep -q 'tag = "v25.0.0"' "$marker_file" || ! grep -q 'embed-winres' "$marker_file"; then
-        echo "error: existing $vendor_dir is stale; move it aside and rerun bootstrap to use v0.20.0 / reliquary v25." >&2
+    if ! grep -q 'tag = "v26.0.0"' "$marker_file" || ! grep -q 'embed-winres' "$marker_file"; then
+        echo "error: existing $vendor_dir is stale; move it aside and rerun bootstrap to use v0.21.0 / reliquary v26." >&2
         exit 1
     fi
     if [ "${VERBOSE:-0}" = "1" ]; then
@@ -91,10 +91,8 @@ rm -rf "$tmp_dir/.git"
 # 3a. Cargo.toml — winres optional + embed-winres feature
 cargo_toml="$tmp_dir/Cargo.toml"
 
-# The v0.20.0 release tag still declares 0.19.0 in Cargo.toml.
-perl -0777 -i -pe 's/(\[package\]\s*\nname = "reliquary-archiver"\s*\nversion = ")0\.19\.0("\s*\n)/${1}0.20.0${2}/' "$cargo_toml"
-if ! grep -q 'version = "0.20.0"' "$cargo_toml"; then
-    echo "error: upstream package version patch failed." >&2
+if ! grep -q 'version = "0.21.0"' "$cargo_toml"; then
+    echo "error: upstream package version mismatch (expected 0.21.0)." >&2
     exit 1
 fi
 
@@ -109,8 +107,8 @@ winres = { version = "0.1.12", optional = true }|gs
 ' "$cargo_toml"
 
 perl -0777 -i -pe '
-s|\[features\]\ndefault = \["pcap", "stream"\]\ngui = \[|[features]
-default = ["pcap", "stream"]
+s|\[features\]\ndefault = \["pcap", "stream", "warps"\]\ngui = \[|[features]
+default = ["pcap", "stream", "warps"]
 # Never enabled by starrail-auto-tools.  See the winres comment in
 # [target.'\''cfg(windows)'\''.build-dependencies] for rationale.
 embed-winres = ["dep:winres"]
@@ -144,4 +142,4 @@ else
 fi
 
 echo "vendor/reliquary-archiver bootstrap complete (from GitHub fallback)."
-echo "  (hint: you can regenerate the offline cache with: cd src-tauri/vendor && zip -qr ../../vendor-cache/reliquary-archiver-v0.20.0-patched.zip reliquary-archiver)"
+echo "  (hint: you can regenerate the offline cache with: cd src-tauri/vendor && zip -qr ../../vendor-cache/reliquary-archiver-v0.21.0-patched.zip reliquary-archiver)"

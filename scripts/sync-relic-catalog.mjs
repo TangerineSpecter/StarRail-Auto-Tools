@@ -60,8 +60,10 @@ function parseCard(id, fragment) {
     kind === "cavern"
       ? effects.match(/^([\s\S]*?)\s+4(?:件)?\s+(?=[\p{Script=Han}【])([\s\S]*)$/u)
       : null;
-  const twoPiece = (fourPieceMatch?.[1] ?? effects).trim();
-  const fourPiece = fourPieceMatch?.[2]?.trim() ?? "";
+  const twoPiece =
+    kind === "cavern" && /^4(?:件)?$/.test(effects) ? "" : (fourPieceMatch?.[1] ?? effects).trim();
+  const fourPiece =
+    kind === "cavern" && /^4(?:件)?$/.test(effects) ? "" : (fourPieceMatch?.[2]?.trim() ?? "");
   const imageUrls = [...fragment.matchAll(/<img[^>]+(?:src|data-src)=["']([^"']+)["']/gi)]
     .map((match) => absoluteUrl(match[1]))
     .filter(Boolean);

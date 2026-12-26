@@ -2,7 +2,7 @@ import { defineStore } from "pinia";
 import { ref } from "vue";
 import type { DirectReadSnapshot, InventorySummary } from "@/types";
 
-const protocolVersion = "reliquary-v25.0.0 / HSR-4.7";
+const protocolVersion = "reliquary-v26.0.0 / HSR-4.8";
 
 export const emptyDirectSnapshot: DirectReadSnapshot = {
   phase: "unsupported",

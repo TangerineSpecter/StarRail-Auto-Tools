@@ -1,12 +1,22 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-13T09:31:04.262Z",
+  "generatedAt": "2026-12-26T19:30:46.378Z",
   "manifest": [
     {
       "kind": "character",
       "url": "https://starrailstation.com/cn/characters",
-      "count": 99,
+      "count": 101,
       "mapping": [
+        {
+          "slug": "astra",
+          "gameId": "1515",
+          "pathId": 4
+        },
+        {
+          "slug": "ellen",
+          "gameId": "1514",
+          "pathId": 1
+        },
         {
           "slug": "aventurinewaveflair",
           "gameId": "1513",
@@ -509,8 +519,18 @@
     {
       "kind": "lightcone",
       "url": "https://starrailstation.com/cn/equipment",
-      "count": 172,
+      "count": 174,
       "mapping": [
+        {
+          "slug": "23067",
+          "gameId": "23067",
+          "pathId": 4
+        },
+        {
+          "slug": "23066",
+          "gameId": "23066",
+          "pathId": 1
+        },
         {
           "slug": "23065",
           "gameId": "23065",
@@ -1378,7 +1398,7 @@
     {
       "kind": "relic",
       "url": "https://starrailstation.com/cn/relics",
-      "count": 64,
+      "count": 65,
       "mapping": [
         {
           "slug": "101",
@@ -1551,6 +1571,11 @@
           "pathId": null
         },
         {
+          "slug": "135",
+          "gameId": "135",
+          "pathId": null
+        },
+        {
           "slug": "301",
           "gameId": "301",
           "pathId": null
@@ -1701,60 +1726,83 @@
           "pathId": null
         }
       ],
-      "added": [],
+      "added": ["135"],
       "deleted": []
     }
   ],
   "changes": {
     "added": [
-      "character:1501:skills:1571711",
-      "character:1502:skills:1643996",
-      "character:1503:skills:1390493",
-      "character:1505:skills:123026",
-      "character:1506:skills:1007849",
-      "character:1511:ranks:1",
-      "character:1511:ranks:2",
-      "character:1511:ranks:3",
-      "character:1511:ranks:4",
-      "character:1511:ranks:5",
-      "character:1511:ranks:6",
-      "character:1511:skills:21134318",
-      "character:1511:skills:4229558",
-      "character:1511:skills:4412821",
-      "character:1511:skills:4445535",
-      "character:1511:skills:4452841",
-      "character:1511:skills:4485134",
-      "character:1511:skills:4513608",
-      "character:1511:skills:4684708",
-      "character:1511:skills:4695006",
-      "character:1511:traces:1511101",
-      "character:1511:traces:1511102",
-      "character:1511:traces:1511103",
-      "character:1511:traces:1511201",
-      "character:1511:traces:1511202",
-      "character:1511:traces:1511203",
-      "character:1511:traces:1511204",
-      "character:1511:traces:1511205",
-      "character:1511:traces:1511206",
-      "character:1511:traces:1511207",
-      "character:1511:traces:1511208",
-      "character:1511:traces:1511209",
-      "character:1511:traces:1511210",
-      "character:1513:skills:3857477",
-      "character:8009:skills:19206459",
-      "character:8010:skills:8051109",
-      "lightcone:22009:skill:22009",
-      "lightcone:23065:skill:23065",
-      "relic:329:set:2",
-      "relic:330:set:2"
+      "character:1514:ranks:1",
+      "character:1514:ranks:2",
+      "character:1514:ranks:3",
+      "character:1514:ranks:4",
+      "character:1514:ranks:5",
+      "character:1514:ranks:6",
+      "character:1514:skills:21506798",
+      "character:1514:skills:21532362",
+      "character:1514:skills:21731952",
+      "character:1514:skills:4791765",
+      "character:1514:skills:4809201",
+      "character:1514:skills:4834706",
+      "character:1514:skills:4885272",
+      "character:1514:skills:4910908",
+      "character:1514:skills:5059559",
+      "character:1514:skills:5085070",
+      "character:1514:skills:5159208",
+      "character:1514:traces:1514101",
+      "character:1514:traces:1514102",
+      "character:1514:traces:1514103",
+      "character:1514:traces:1514201",
+      "character:1514:traces:1514202",
+      "character:1514:traces:1514203",
+      "character:1514:traces:1514204",
+      "character:1514:traces:1514205",
+      "character:1514:traces:1514206",
+      "character:1514:traces:1514207",
+      "character:1514:traces:1514208",
+      "character:1514:traces:1514209",
+      "character:1514:traces:1514210",
+      "character:1515:ranks:1",
+      "character:1515:ranks:2",
+      "character:1515:ranks:3",
+      "character:1515:ranks:4",
+      "character:1515:ranks:5",
+      "character:1515:ranks:6",
+      "character:1515:skills:21504696",
+      "character:1515:skills:21513863",
+      "character:1515:skills:4786527",
+      "character:1515:skills:4806272",
+      "character:1515:skills:4844919",
+      "character:1515:skills:4911853",
+      "character:1515:skills:5072050",
+      "character:1515:skills:5103435",
+      "character:1515:skills:5123325",
+      "character:1515:skills:5144722",
+      "character:1515:traces:1515101",
+      "character:1515:traces:1515102",
+      "character:1515:traces:1515103",
+      "character:1515:traces:1515201",
+      "character:1515:traces:1515202",
+      "character:1515:traces:1515203",
+      "character:1515:traces:1515204",
+      "character:1515:traces:1515205",
+      "character:1515:traces:1515206",
+      "character:1515:traces:1515207",
+      "character:1515:traces:1515208",
+      "character:1515:traces:1515209",
+      "character:1515:traces:1515210",
+      "lightcone:23066:skill:23066",
+      "lightcone:23067:skill:23067",
+      "relic:135:set:2",
+      "relic:135:set:4"
     ],
-    "changed": [],
+    "changed": ["character:1511:skills:21134318"],
     "deleted": []
   },
   "counts": {
-    "owners": 343,
-    "abilities": 3040,
-    "pending": 3040,
+    "owners": 348,
+    "abilities": 3103,
+    "pending": 3103,
     "reviewed": 0
   },
   "auditStatus": "pending"

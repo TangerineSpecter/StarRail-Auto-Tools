@@ -153,7 +153,8 @@ fn hit_priority(hit: &SearchHit, ctx: &SearchContext<'_>) -> i32 {
     if hit.snippet.chars().count() >= 300 {
         score += 6;
     }
-    if lower_title.contains("4.7")
+    if lower_title.contains("4.8")
+        || lower_title.contains("4.7")
         || lower_title.contains("4.6")
         || lower_title.contains("4.5")
         || lower_title.contains("updated")

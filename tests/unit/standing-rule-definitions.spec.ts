@@ -117,7 +117,7 @@ describe("curated standing review", () => {
         ).toBe(true);
       }
     }
-    expect(pendingCones).toEqual([22009, 23065]);
+    expect(pendingCones).toEqual([22009, 23065, 23066, 23067]);
     expect(pendingSets).toEqual([330]);
   });
 

@@ -33,7 +33,7 @@ describe("reviewed standing ID reader", () => {
       for (const item of [...result.contributions, ...result.conversions])
         expect(item).toEqual(expect.objectContaining(binding));
     }
-    expect(pendingCones).toEqual([22009, 23065]);
+    expect(pendingCones).toEqual([22009, 23065, 23066, 23067]);
     const pendingSet = reviewedStandingRules({
       lightConeId: 0,
       superimposition: 1,

@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 pub(crate) const SCHEMA_VERSION: i64 = 16;
-pub const PROTOCOL_VERSION: &str = "reliquary-v25.0.0 / HSR-4.7";
+pub const PROTOCOL_VERSION: &str = "reliquary-v26.0.0 / HSR-4.8";
 
 /// Extract the HSR game version suffix from `PROTOCOL_VERSION` (e.g. `"4.7"`).
 pub fn current_game_version() -> &'static str {

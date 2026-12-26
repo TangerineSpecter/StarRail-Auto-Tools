@@ -240,7 +240,7 @@ pub fn start(app: AppHandle) -> Result<DirectReadSnapshot, AppError> {
             inner.pending_import = None;
             inner.snapshot.phase = DirectReadPhase::Starting;
             inner.snapshot.message =
-                "正在初始化 Windows Packet Monitor…（内置 reliquary v25，适配游戏 4.7）".to_owned();
+                "正在初始化 Windows Packet Monitor…（内置 reliquary v26，适配游戏 4.8）".to_owned();
             inner.snapshot.started_at = Some(now_millis());
             inner.snapshot.requires_account_switch = false;
             inner.snapshot.incoming_uid = None;
@@ -447,7 +447,7 @@ mod windows_capture {
         command::command_id, ConnectionPacket, GameCommandError, GamePacket, GameSniffer,
         NetworkError,
     };
-    use reliquary_archiver::export::{fribbels::OptimizerExporter, Exporter};
+    use reliquary_archiver::export::fribbels::OptimizerExporter;
 
     use super::*;
 
@@ -623,7 +623,7 @@ mod windows_capture {
                             });
                         }
                         let exporter = exporters.entry(conv_id).or_default();
-                        exporter.read_command(command);
+                        let _ = exporter.read_command(command);
                         if relevant && exporter.is_initialized() {
                             if let Some(export) = exporter.export() {
                                 let value = serde_json::to_value(export)

@@ -3,7 +3,7 @@
   "source": {
     "name": "Star Rail Station Wiki",
     "url": "https://starrailstation.com/cn/characters",
-    "syncedAt": "2026-11-13T09:30:00.558Z"
+    "syncedAt": "2026-12-26T19:30:10.621Z"
   },
   "characters": [
     {
@@ -244,6 +244,126 @@
       "image": "/characters/arlan.webp",
       "backgroundImage": "/character-backgrounds/arlan.webp",
       "elementIcon": "/character-icons/elements/雷.webp",
+      "pathIcon": "/character-icons/paths/毁灭.webp"
+    },
+    {
+      "slug": "ellen",
+      "name": "艾莲",
+      "element": "冰",
+      "path": "毁灭",
+      "rarity": 5,
+      "baseStats": {
+        "hp": 1203.048,
+        "attack": 756.756,
+        "defense": 533.61,
+        "speed": 96,
+        "taunt": 125
+      },
+      "traceStats": [
+        {
+          "id": 1514202,
+          "name": "伤害强化•冰",
+          "stats": [
+            {
+              "key": "冰 属性伤害提高",
+              "value": 0.032
+            }
+          ]
+        },
+        {
+          "id": 1514203,
+          "name": "暴击率强化",
+          "stats": [
+            {
+              "key": "暴击率",
+              "value": 0.026999999
+            }
+          ]
+        },
+        {
+          "id": 1514204,
+          "name": "速度强化",
+          "stats": [
+            {
+              "key": "速度",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": 1514205,
+          "name": "暴击率强化",
+          "stats": [
+            {
+              "key": "暴击率",
+              "value": 0.04
+            }
+          ]
+        },
+        {
+          "id": 1514206,
+          "name": "伤害强化•冰",
+          "stats": [
+            {
+              "key": "冰 属性伤害提高",
+              "value": 0.048
+            }
+          ]
+        },
+        {
+          "id": 1514207,
+          "name": "暴击率强化",
+          "stats": [
+            {
+              "key": "暴击率",
+              "value": 0.04
+            }
+          ]
+        },
+        {
+          "id": 1514208,
+          "name": "速度强化",
+          "stats": [
+            {
+              "key": "速度",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": 1514209,
+          "name": "伤害强化•冰",
+          "stats": [
+            {
+              "key": "冰 属性伤害提高",
+              "value": 0.064
+            }
+          ]
+        },
+        {
+          "id": 1514210,
+          "name": "暴击率强化",
+          "stats": [
+            {
+              "key": "暴击率",
+              "value": 0.053
+            }
+          ]
+        },
+        {
+          "id": 1514201,
+          "name": "暴击率强化",
+          "stats": [
+            {
+              "key": "暴击率",
+              "value": 0.026999999
+            }
+          ]
+        }
+      ],
+      "image": "/characters/ellen.webp",
+      "backgroundImage": "/character-backgrounds/ellen.webp",
+      "elementIcon": "/character-icons/elements/冰.webp",
       "pathIcon": "/character-icons/paths/毁灭.webp"
     },
     {
@@ -10325,6 +10445,126 @@
       "backgroundImage": "/character-backgrounds/yaoguang.webp",
       "elementIcon": "/character-icons/elements/物理.webp",
       "pathIcon": "/character-icons/paths/欢愉.webp"
+    },
+    {
+      "slug": "astra",
+      "name": "耀嘉音",
+      "element": "量子",
+      "path": "同谐",
+      "rarity": 5,
+      "baseStats": {
+        "hp": 1241.856,
+        "attack": 659.736,
+        "defense": 460.845,
+        "speed": 99,
+        "taunt": 100
+      },
+      "traceStats": [
+        {
+          "id": 1515202,
+          "name": "攻击强化",
+          "stats": [
+            {
+              "key": "攻击力",
+              "value": 0.04
+            }
+          ]
+        },
+        {
+          "id": 1515203,
+          "name": "伤害强化•量子",
+          "stats": [
+            {
+              "key": "量子 属性伤害提高",
+              "value": 0.032
+            }
+          ]
+        },
+        {
+          "id": 1515205,
+          "name": "伤害强化•量子",
+          "stats": [
+            {
+              "key": "量子 属性伤害提高",
+              "value": 0.048
+            }
+          ]
+        },
+        {
+          "id": 1515206,
+          "name": "攻击强化",
+          "stats": [
+            {
+              "key": "攻击力",
+              "value": 0.06
+            }
+          ]
+        },
+        {
+          "id": 1515208,
+          "name": "速度强化",
+          "stats": [
+            {
+              "key": "速度",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": 1515209,
+          "name": "攻击强化",
+          "stats": [
+            {
+              "key": "攻击力",
+              "value": 0.08
+            }
+          ]
+        },
+        {
+          "id": 1515210,
+          "name": "伤害强化•量子",
+          "stats": [
+            {
+              "key": "量子 属性伤害提高",
+              "value": 0.064
+            }
+          ]
+        },
+        {
+          "id": 1515201,
+          "name": "伤害强化•量子",
+          "stats": [
+            {
+              "key": "量子 属性伤害提高",
+              "value": 0.032
+            }
+          ]
+        },
+        {
+          "id": 1515204,
+          "name": "速度强化",
+          "stats": [
+            {
+              "key": "速度",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": 1515207,
+          "name": "伤害强化•量子",
+          "stats": [
+            {
+              "key": "量子 属性伤害提高",
+              "value": 0.048
+            }
+          ]
+        }
+      ],
+      "image": "/characters/astra.webp",
+      "backgroundImage": "/character-backgrounds/astra.webp",
+      "elementIcon": "/character-icons/elements/量子.webp",
+      "pathIcon": "/character-icons/paths/同谐.webp"
     },
     {
       "slug": "silverwolf",

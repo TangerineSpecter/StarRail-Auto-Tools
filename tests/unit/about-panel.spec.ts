@@ -55,13 +55,13 @@ describe("AboutPanel", () => {
 
   it("shows product details and opens the repository in the default browser", async () => {
     const wrapper = mount(AboutPanel, {
-      props: { protocolVersion: "reliquary-v25.0.0 / HSR-4.7" },
+      props: { protocolVersion: "reliquary-v26.0.0 / HSR-4.8" },
     });
 
     expect(wrapper.text()).toContain("星穹铁道工具箱");
     expect(wrapper.text()).toContain("VERSION");
     expect(wrapper.text()).toContain(`v${APP_VERSION}`);
-    expect(wrapper.find(".game-version-label").text()).toContain("星穹铁道 4.7");
+    expect(wrapper.find(".game-version-label").text()).toContain("星穹铁道 4.8");
     expect(wrapper.find(".game-version-label").text()).toContain("WINDOWS");
     expect(wrapper.text()).toContain("GitHub");
     expect(wrapper.text()).not.toContain(PROJECT_URL);
@@ -86,7 +86,7 @@ describe("AboutPanel", () => {
   it("supports manual update checks, install trigger, progress display, and error fallback", async () => {
     const updater = createMockUpdater();
     const wrapper = mount(AboutPanel, {
-      props: { protocolVersion: "reliquary-v25.0.0 / HSR-4.7", updater },
+      props: { protocolVersion: "reliquary-v26.0.0 / HSR-4.8", updater },
     });
 
     const checkButton = wrapper
@@ -147,7 +147,7 @@ describe("AboutPanel", () => {
     vi.mocked(diagnosticsApi.clear).mockResolvedValue({ backendBytes: 0 });
 
     const wrapper = mount(AboutPanel, {
-      props: { protocolVersion: "reliquary-v25.0.0 / HSR-4.7" },
+      props: { protocolVersion: "reliquary-v26.0.0 / HSR-4.8" },
     });
     await flushPromises();
 
@@ -186,7 +186,7 @@ describe("AboutPanel", () => {
     frontendDiagnostics.record("warn", "diagnostics", "pending frontend entry");
 
     const wrapper = mount(AboutPanel, {
-      props: { protocolVersion: "reliquary-v25.0.0 / HSR-4.7" },
+      props: { protocolVersion: "reliquary-v26.0.0 / HSR-4.8" },
     });
 
     const clearButton = wrapper

@@ -385,9 +385,9 @@ describe("character variant isolation & lightweight combat simulator", () => {
     expect(dp.ult.mainScaling).toBeCloseTo(3.0, 2);
   });
 
-  it("smoke-tests all 99 bundled characters without infinite loops or NaN damage", () => {
+  it("smoke-tests all 101 bundled characters without infinite loops or NaN damage", () => {
     const owners = (mechanicCatalogue.owners ?? []).filter((o) => o.sourceKind === "character");
-    expect(owners).toHaveLength(99);
+    expect(owners).toHaveLength(101);
     for (const owner of owners) {
       const id = Number(owner.gameId);
       const input = makeCombatant({
