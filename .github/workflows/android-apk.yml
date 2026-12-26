@@ -1,0 +1,148 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Android ABI target (aarch64 覆盖绝大多数现代安卓手机，universal 含 32 位与模拟器架构)"
+        required: false
+        type: choice
+        default: aarch64
+        options:
+          - aarch64
+          - universal
+  workflow_call:
+    inputs:
+      target:
+        required: false
+        type: string
+        default: aarch64
+      artifact_name:
+        required: false
+        type: string
+        default: android-apk
+      app_version:
+        required: false
+        type: string
+        default: ""
+    secrets:
+      ANDROID_KEYSTORE_BASE64:
+        required: false
+      ANDROID_KEYSTORE_PASSWORD:
+        required: false
+      ANDROID_KEY_ALIAS:
+        required: false
+      ANDROID_KEY_PASSWORD:
+        required: false
+    outputs:
+      apk_name:
+        description: "Signed APK filename"
+        value: ${{ jobs.build-android.outputs.apk_name }}
+      signing_mode:
+        description: "Signing mode used (release or adhoc)"
+        value: ${{ jobs.build-android.outputs.signing_mode }}
+      artifact_name:
+        description: "Uploaded GitHub Actions artifact name"
+        value: ${{ jobs.build-android.outputs.artifact_name }}
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      apk_name: ${{ steps.sign.outputs.apk_name }}
+      signing_mode: ${{ steps.sign.outputs.signing_mode }}
+      artifact_name: ${{ inputs.artifact_name || 'android-apk' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components and export NDK
+        run: |
+          ANDROID_SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [ -z "$ANDROID_SDK_DIR" ]; then
+            echo "ANDROID_HOME is not set" >&2
+            exit 1
+          fi
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;29.0.13846066"
+          NDK_DIR="$ANDROID_SDK_DIR/ndk/29.0.13846066"
+          BUILD_TOOLS_DIR="$ANDROID_SDK_DIR/build-tools/36.0.0"
+          test -d "$NDK_DIR"
+          test -x "$BUILD_TOOLS_DIR/apksigner"
+          test -x "$BUILD_TOOLS_DIR/zipalign"
+          echo "ANDROID_HOME=$ANDROID_SDK_DIR" >> "$GITHUB_ENV"
+          echo "NDK_HOME=$NDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$NDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_BUILD_TOOLS_DIR=$BUILD_TOOLS_DIR" >> "$GITHUB_ENV"
+
+      - name: Setup Rust stable toolchain (aarch64)
+        if: (inputs.target || 'aarch64') == 'aarch64'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Setup Rust stable toolchain (universal)
+        if: (inputs.target || 'aarch64') == 'universal'
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          shared-key: starrail-auto-tools-android-${{ inputs.target || 'aarch64' }}
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Bootstrap vendored Rust dependency
+        run: bash scripts/bootstrap-vendor.sh
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Initialize Android project
+        run: npm run tauri -- android init --ci --skip-targets-install --config src-tauri/tauri.android.conf.json
+
+      - name: Build Android APK (aarch64)
+        if: (inputs.target || 'aarch64') == 'aarch64'
+        run: npm run tauri -- android build --apk --ci --target aarch64 --config src-tauri/tauri.android.conf.json
+
+      - name: Build Android APK (universal)
+        if: (inputs.target || 'aarch64') == 'universal'
+        run: npm run tauri -- android build --apk --ci --config src-tauri/tauri.android.conf.json
+
+      - name: Align and sign APK
+        id: sign
+        env:
+          APK_TARGET: ${{ inputs.target || 'aarch64' }}
+          APP_VERSION: ${{ inputs.app_version }}
+          ANDROID_BUILD_TOOLS_DIR: ${{ env.ANDROID_BUILD_TOOLS_DIR }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: bash scripts/sign-android-apk.sh
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name || 'android-apk' }}
+          path: |
+            release-android/*.apk
+            release-android/*.sha256
+          retention-days: 30
+          if-no-files-found: error

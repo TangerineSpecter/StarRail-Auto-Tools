@@ -73,6 +73,8 @@ Microsoft Store 安装/更新 **App Installer**。也可以直接使用 `npm run
 
 安装到自己的 iPhone：在 Mac 上双击项目根目录的 [`build-ios.command`](./build-ios.command)，或运行 `npm run build:ios`。脚本准备构建版并打开 Xcode，选择自己的手机后按 `⌘R` 安装；详细签名和信任步骤见 [iOS 个人查看版](docs/iOS个人查看版.md#安装到自己的-iphone)。
 
+Android APK 通过 GitHub Actions 云端自动打包，无需本地安装 Android Studio；支持在 Actions 页面手动触发构建或推送 `vX.Y.Z` tag 时随 Release 一并发布。签名密钥配置与架构说明见 [Android 打包与发布](docs/Android打包与发布.md)。
+
 在 macOS/Linux 上可以开发界面和测试图片 OCR；游戏窗口采集计划在 Windows 上启用，目前适配器仍在开发中。
 
 ## 游戏数据直读

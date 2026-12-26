@@ -1,4 +1,4 @@
-name: Build and Publish Windows Release
+name: Build and Publish Release
 
 on:
   push:
@@ -149,3 +149,34 @@ jobs:
             release/*.exe
             release/*.exe.sig
             release/latest.json
+
+  build-android:
+    name: Build Android APK
+    uses: ./.github/workflows/android-apk.yml
+    with:
+      target: aarch64
+      artifact_name: android-release-apk
+    secrets: inherit
+
+  attach-android-release:
+    name: Attach Android APK to GitHub Release
+    needs: [release-windows, build-android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Android APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: android-release-apk
+          path: release-android
+
+      - name: Upload Android APK to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.ref_name }}" \
+            --repo "${{ github.repository }}" \
+            release-android/*.apk \
+            release-android/*.sha256 \
+            --clobber
