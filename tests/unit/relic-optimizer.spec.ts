@@ -1,4 +1,6 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
+import { relicCatalogue } from "@/shared/catalogue";
 import { optimizeRelics, type RelicOptimizerRunInput } from "@/shared/utils/relic-optimizer";
 import type { CharacterBuildPlan, RelicOptimizerRelic, RelicSetCatalogueEntry } from "@/types";
 
@@ -138,6 +140,79 @@ function input(
 }
 
 describe("global relic optimizer", () => {
+  it("uses Perfect Timing's effect RES conversion to qualify healing builds", () => {
+    const relics = slots.map((slot, i) => relic(i + 1, slot, i < 4 ? 101 : 301));
+    relics.push(
+      relic(7, "Head", 101, {
+        substats: [{ kind: "normal", key: "Effect RES", value: 12.96, count: 3, step: 6 }],
+      }),
+    );
+    const source = input(relics, {
+      useReviewedEquipment: true,
+      sets: relicCatalogue.sets,
+      traces: [{ key: "Effect RES", value: 0.12 }],
+      plan: plan({
+        characterId: 1301,
+        cavernSetA: 101,
+        planarSetId: 301,
+        targets: [{ statKey: "Outgoing Healing Boost", minimum: 23, target: 25, priority: 1 }],
+      }),
+    });
+    Object.assign(source.context.character, {
+      characterId: 1301,
+      name: "加拉赫",
+      path: "Abundance",
+    });
+    source.context.equippedLightCone!.templateId = 21014;
+    const result = optimizeRelics(source);
+    for (const search of [result.strict, result.relaxed!]) {
+      expect(search.builds).toHaveLength(1);
+      expect(search.builds[0].relics[0].itemId).toBe(7);
+      expect(search.builds[0].targetProgress[0]).toMatchObject({ current: 23.5, satisfied: true });
+    }
+  });
+
+  it("reports a truncated search even when branch and bound finishes on the shortlist", () => {
+    const relics = slots.flatMap((slot, i) =>
+      Array.from({ length: i === 0 ? 130 : 8 }, (_, k) =>
+        relic(i * 200 + k + 1, slot, i < 4 ? 10 : 20, k === 0 ? { crit: 6, rolls: 2 } : {}),
+      ),
+    );
+    const { strict } = optimizeRelics(input(relics, { plan: plan({ targets: [] }) }));
+    expect(strict.diagnostics).toMatchObject({
+      originalCandidates: 170,
+      retainedCandidates: 160,
+      searchMode: "bounded",
+      truncated: true,
+    });
+  });
+
+  it("prioritizes the smallest deficit over rolls in a bounded search without a match", () => {
+    const relics = slots.flatMap((slot, i) =>
+      Array.from({ length: 12 }, (_, k) => {
+        const count = (k % 4) + 1;
+        const item = relic(i * 200 + k + 1, slot, i < 4 ? 10 : 20, {
+          substats: [{ kind: "normal", key: "CRIT DMG", value: 5.8 * count, count, step: k % 4 }],
+        });
+        if (slot !== "Feet" && k === 1)
+          item.substats.push({ kind: "normal", key: "SPD", value: 6, count: 3, step: 0 });
+        return item;
+      }),
+    );
+    const source = input(relics, {
+      plan: plan({
+        targets: [{ statKey: "SPD", minimum: 200, target: 210, priority: 1 }],
+        substatWeights: { "CRIT DMG": 1 },
+      }),
+    });
+    source.options.includeRelaxed = false;
+    const { strict } = optimizeRelics(source);
+    expect(strict.diagnostics.searchMode).toBe("bounded");
+    expect(strict.builds).toHaveLength(0);
+    // Base 100 + 6% set bonus + 25 boots + 5 × 6 substats.
+    expect(strict.nearest?.targetProgress[0].current).toBe(161);
+  });
+
   it("rejects reviewed equipment calculations with unknown energy cap or source", () => {
     const source = input([]);
     source.useReviewedEquipment = true;

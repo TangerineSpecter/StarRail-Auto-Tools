@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { summarizeSetTargets } from "@/features/catalogue/set-target-summary";
 

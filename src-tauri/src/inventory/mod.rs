@@ -4,7 +4,7 @@
 //! Optimisation remains deliberately pure except for candidate loading.
 mod build_plan_excel;
 mod models;
-mod normalizer;
+pub(crate) mod normalizer;
 mod relic_cleanup;
 mod repository;
 

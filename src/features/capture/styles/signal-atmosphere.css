@@ -616,11 +616,7 @@
   align-items: center;
   justify-content: center;
 }
-.core-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid;
-}
+
 .ring-outer {
   width: 72px;
   height: 72px;
@@ -650,19 +646,7 @@
     opacity: 1;
   }
 }
-.core-glow {
-  position: absolute;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(139, 92, 246, 0.5) 0%,
-    rgba(99, 102, 241, 0.2) 40%,
-    transparent 70%
-  );
-  animation: core-pulse 2.5s ease-in-out infinite;
-}
+
 @keyframes core-pulse {
   0%,
   100% {

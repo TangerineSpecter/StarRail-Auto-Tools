@@ -21,7 +21,7 @@ impl InventoryStore {
 
     pub fn list_relic_sets(&self) -> Result<Vec<RelicSetOption>, AppError> {
         let connection = self.connect()?;
-        let mut statement = connection.prepare(
+        let mut statement = connection.prepare_cached(
             "SELECT set_id, MIN(set_name) FROM relics GROUP BY set_id ORDER BY MIN(set_name)",
         )?;
         let sets = statement
@@ -37,8 +37,9 @@ impl InventoryStore {
 
     pub fn equipment_counts(&self) -> Result<InventoryEquipmentCounts, AppError> {
         let connection = self.connect()?;
-        let mut relic_statement = connection
-            .prepare("SELECT set_id, COUNT(*) FROM relics GROUP BY set_id ORDER BY set_id")?;
+        let mut relic_statement = connection.prepare_cached(
+            "SELECT set_id, COUNT(*) FROM relics GROUP BY set_id ORDER BY set_id",
+        )?;
         let relics = relic_statement
             .query_map([], |row| {
                 Ok(RelicSetOwnedCount {
@@ -47,7 +48,7 @@ impl InventoryStore {
                 })
             })?
             .collect::<Result<Vec<_>, _>>()?;
-        let mut light_cone_statement = connection.prepare(
+        let mut light_cone_statement = connection.prepare_cached(
             "SELECT template_id, COUNT(*) FROM light_cones GROUP BY template_id ORDER BY template_id",
         )?;
         let light_cones = light_cone_statement

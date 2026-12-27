@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { mobileEntryHtml } from "@/shared/utils/mobile-viewport";
 

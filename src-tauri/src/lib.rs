@@ -15,6 +15,8 @@ mod model_provider;
 #[cfg(feature = "ocr")]
 mod ocr;
 mod ocr_model;
+#[cfg(test)]
+mod pbt_tests;
 mod relic_cleanup;
 mod screenshot;
 mod sync;

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { diagnoseBuildPotential } from "@/features/build-planner/potential-diagnosis";
 import { averageCharacterPotential, resolvePlanWeights } from "@/shared/utils/relic-score";

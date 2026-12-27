@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { mechanicCatalogue } from "@/shared/catalogue/mechanics";
 import {
@@ -183,6 +184,29 @@ describe("combat damage formulas (aligned with docs/伤害计算功能设计.md)
 });
 
 describe("character variant isolation & lightweight combat simulator", () => {
+  it("averages first-cycle damage across the same seeds even when logs are omitted", () => {
+    const team = [makeCombatant({ characterId: 1310, name: "流萤" })];
+    const config = { cycles: 5, enemy: DEFAULT_ENEMY_PRESET, seed: 42 };
+    const runs = 8;
+    let expected = 0;
+    for (let i = 0; i < runs; i++) {
+      const battle = { ...config, seed: config.seed + i * 7919, deterministic: false };
+      const logged = runSingleBattle(team, battle);
+      const silent = runSingleBattle(team, battle, undefined, false);
+      const first = logged.logs
+        .filter((entry) => entry.cycle === 1)
+        .reduce((sum, entry) => sum + entry.totalDamage, 0);
+      expect(first).toBeGreaterThan(0);
+      expect(first).toBeLessThan(logged.totalDamage);
+      expect(silent.logs).toHaveLength(0);
+      expect(silent.comboDamage).toBe(first);
+      expected += first;
+    }
+    expect(runMonteCarloSimulation(team, config, runs, false).comboDamage).toBeCloseTo(
+      expected / runs,
+    );
+  });
+
   it("isolates multi-path Trailblazer & March 7th variants by characterId", () => {
     const hmc = makeCombatant({
       characterId: 8005,

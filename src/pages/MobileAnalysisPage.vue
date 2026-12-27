@@ -187,13 +187,8 @@ onDeactivated(detail.close);
 .mobile-analysis :deep(.substat-chips-row) {
   grid-template-rows: repeat(2, auto);
 }
-.mobile-analysis :deep(.card-view-btn) {
-  display: none;
-}
+
 .mobile-analysis :deep(.scanner-result-heading p) {
   font-size: 14px;
-}
-.mobile-analysis :deep(.scanner-result-note) {
-  line-height: 1.6;
 }
 </style>

@@ -30,7 +30,8 @@ fn decode<T: for<'de> Deserialize<'de>>(payload: &[u8], file: &str) -> Result<T,
 }
 
 fn versioned_file(prefix: &str, generated_at: i64, revision: &str) -> String {
-    format!("{prefix}{generated_at}-{}.json", &revision[..12])
+    let short_rev: String = revision.chars().take(12).collect();
+    format!("{prefix}{generated_at}-{short_rev}.json")
 }
 
 pub fn find_snapshot_file(manifest: &SyncManifest, prefix: &str) -> Result<String, AppError> {
@@ -40,8 +41,7 @@ pub fn find_snapshot_file(manifest: &SyncManifest, prefix: &str) -> Result<Strin
         .filter(|file| {
             file.starts_with(prefix)
                 && file.ends_with(".json")
-                && !file.contains('/')
-                && !file.contains('\\')
+                && assert_safe_filename(file).is_ok()
         })
         .collect::<Vec<_>>();
     if files.len() != 1 {

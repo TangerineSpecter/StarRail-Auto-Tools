@@ -872,9 +872,7 @@
   color: #1c4b93;
   font-weight: 700;
 }
-.summary-details .muted {
-  color: var(--muted);
-}
+
 .dashboard-state {
   padding: 48px;
   text-align: center;

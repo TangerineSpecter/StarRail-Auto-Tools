@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
 import { demoEnabled, mobileMock } from "@/shared/dev/mobile-mock";
 import { characters, dashboard, relics } from "@/shared/dev/mobile-fixtures";

@@ -1,6 +1,6 @@
 mod context;
 mod deepseek;
-mod fetch;
+pub(crate) mod fetch;
 mod http;
 mod parse;
 mod profile;

@@ -16,67 +16,13 @@
     );
   mix-blend-mode: screen;
 }
-.navigation-sweep {
-  position: absolute;
-  z-index: 1;
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 34deg,
-    transparent 0deg 300deg,
-    rgba(103, 232, 249, 0.04) 314deg,
-    rgba(165, 243, 252, 0.34) 337deg,
-    rgba(196, 181, 253, 0.08) 360deg
-  );
-  filter: blur(0.2px);
-  mask-image: radial-gradient(circle, transparent 0 13%, #000 45%, transparent 72%);
-  -webkit-mask-image: radial-gradient(circle, transparent 0 13%, #000 45%, transparent 72%);
-  animation: scanner-sweep 10s linear infinite;
-}
+
 @keyframes scanner-sweep {
   to {
     transform: rotate(360deg);
   }
 }
-.range-arcs {
-  position: absolute;
-  z-index: 2;
-  width: 360px;
-  height: 218px;
-  pointer-events: none;
-}
-.range-arcs span {
-  position: absolute;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  background:
-    linear-gradient(#15153d, #15153d) padding-box,
-    conic-gradient(
-        from 24deg,
-        transparent 0 24%,
-        rgba(94, 234, 212, 0.66) 27% 33%,
-        transparent 36% 57%,
-        rgba(196, 181, 253, 0.5) 61% 68%,
-        transparent 72%
-      )
-      border-box;
-  opacity: 0.7;
-}
-.range-arcs span:nth-child(1) {
-  inset: 14px 34px;
-  animation: arc-drift 14s linear infinite reverse;
-}
-.range-arcs span:nth-child(2) {
-  inset: 48px 76px;
-  opacity: 0.52;
-  animation: arc-drift 11s linear infinite;
-}
-.range-arcs span:nth-child(3) {
-  inset: 82px 118px;
-  opacity: 0.36;
-  animation: arc-drift 8s linear infinite reverse;
-}
+
 @keyframes arc-drift {
   to {
     transform: rotate(360deg);
@@ -85,19 +31,7 @@
 .astral-core {
   isolation: isolate;
 }
-.core-plate {
-  position: absolute;
-  z-index: 2;
-  width: 57px;
-  height: 57px;
-  border: 1px solid rgba(196, 181, 253, 0.54);
-  background: linear-gradient(135deg, rgba(129, 140, 248, 0.14), rgba(8, 17, 54, 0.18));
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  box-shadow:
-    0 0 16px rgba(129, 140, 248, 0.34),
-    inset 0 0 18px rgba(224, 231, 255, 0.15);
-  animation: plate-shift 5.5s ease-in-out infinite;
-}
+
 @keyframes plate-shift {
   0%,
   100% {
@@ -156,9 +90,6 @@
   box-shadow:
     0 0 14px rgba(207, 250, 254, 0.9),
     0 0 34px rgba(45, 212, 191, 0.76);
-}
-.running .navigation-sweep {
-  animation-duration: 5.5s;
 }
 
 /* Keep the focal point calm: the status view should read as an instrument, not a light show. */
@@ -514,35 +445,7 @@
   filter: drop-shadow(0 3px 2px rgba(104, 126, 101, 0.16));
   opacity: 0.94;
 }
-.planet-face {
-  position: absolute;
-  z-index: 2;
-  top: 30px;
-  left: 22px;
-  display: flex;
-  gap: 10px;
-}
-.planet-face i {
-  width: 4px;
-  height: 7px;
-  border-radius: 999px;
-  background: #5c5360;
-  transform: rotate(13deg);
-}
-.planet-face i + i {
-  transform: rotate(-13deg);
-}
-.planet-face::after {
-  position: absolute;
-  top: 10px;
-  left: 4px;
-  width: 13px;
-  height: 7px;
-  border: solid #d87878;
-  border-width: 0 0 2px;
-  border-radius: 0 0 999px 999px;
-  content: "";
-}
+
 .running .core-diamond {
   background:
     radial-gradient(ellipse at 40% 28%, rgba(212, 247, 151, 0.98) 0 24%, transparent 25%),

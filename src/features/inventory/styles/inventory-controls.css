@@ -363,11 +363,6 @@
   align-content: flex-start;
 }
 
-.filter-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 .filter-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -486,10 +481,7 @@
   margin-left: 6px;
   color: #226b88;
 }
-.sidebar-clear {
-  width: 100%;
-  margin-top: 8px;
-}
+
 .build-drawer {
   display: grid;
   width: min(820px, 100%);
@@ -698,41 +690,7 @@
   color: var(--muted);
   font-size: 9px;
 }
-.recommend-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-.recommend-list > div {
-  display: grid;
-  grid-template-columns: 55px 1fr;
-  gap: 5px;
-  padding: 8px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.65);
-  font-size: 8px;
-}
-.recommend-list b {
-  color: var(--blue);
-}
-.recommend-list small {
-  grid-column: 2;
-  color: #a2584b;
-}
-.recommended-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 9px;
-}
-.recommended-summary span {
-  padding: 5px 7px;
-  border: 1px solid var(--line);
-  font-size: 8px;
-}
-.recommended-summary b {
-  color: #a2584b;
-}
+
 .build-actions {
   display: flex;
   align-items: center;
@@ -753,10 +711,6 @@
   width: auto;
   min-width: 104px;
   padding: 0 12px;
-}
-.include-equipped {
-  color: var(--ink-soft);
-  font-size: 8px;
 }
 
 .filter-submit {

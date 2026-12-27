@@ -14,9 +14,6 @@
   margin-bottom: 14px;
   padding-block: 9px;
 }
-.archive-sidebar .secondary-action {
-  flex: 0 0 auto;
-}
 
 @media (max-height: 900px) {
   .archive-sidebar {
@@ -40,16 +37,12 @@
     margin-bottom: 9px;
     padding-block: 7px;
   }
-  .archive-sidebar .capture-action-btn,
-  .archive-sidebar .danger-action {
+  .archive-sidebar .capture-action-btn {
     min-height: 38px;
     height: 38px;
   }
   .archive-sidebar .capture-action-btn + .capture-action-btn {
     margin-top: 6px;
-  }
-  .archive-sidebar .sidebar-clear {
-    margin-top: 8px;
   }
 }
 
@@ -197,12 +190,7 @@
   align-items: center;
   justify-content: center;
 }
-.character-detail-avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 8px;
-  object-fit: cover;
-}
+
 .lightcone-detail-avatar {
   width: 64px;
   height: 64px;
@@ -571,11 +559,6 @@
   color: #e11d48;
 }
 
-@media (max-width: 640px) {
-  .checklist-grid {
-    grid-template-columns: 1fr;
-  }
-}
 /* Compact Trace Attribute Section */
 .trace-stat-section {
   display: flex;

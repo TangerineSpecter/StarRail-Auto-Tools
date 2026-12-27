@@ -270,6 +270,9 @@ impl InventoryStore {
             CREATE INDEX IF NOT EXISTS idx_relics_main_stat ON relics(main_stat);
             CREATE INDEX IF NOT EXISTS idx_relics_location ON relics(location);
             CREATE INDEX IF NOT EXISTS idx_relics_equipped_char ON relics(equipped_character_id);
+            CREATE INDEX IF NOT EXISTS idx_relics_equipped_slot_main ON relics(equipped_character_id, slot, main_stat);
+            CREATE INDEX IF NOT EXISTS idx_relic_substats_relic_kind_pos ON relic_substats(relic_id, kind, position);
+            CREATE INDEX IF NOT EXISTS idx_relic_substats_key_count ON relic_substats(stat_key, count, relic_id);
             CREATE INDEX IF NOT EXISTS idx_relic_substats_key_value ON relic_substats(stat_key, value);
             CREATE INDEX IF NOT EXISTS idx_light_cones_level ON light_cones(level, ascension);
             CREATE INDEX IF NOT EXISTS idx_light_cones_location ON light_cones(location);

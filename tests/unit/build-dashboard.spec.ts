@@ -104,7 +104,9 @@ describe("BuildDashboard", () => {
           InputText: true,
           Select: true,
           Drawer: {
+            name: "Drawer",
             props: ["visible", "position"],
+            emits: ["update:visible"],
             template:
               '<section v-if="visible" class="drawer-stub" :data-position="position"><header><slot name="header" /></header><slot /></section>',
           },
@@ -124,7 +126,8 @@ describe("BuildDashboard", () => {
       expect(wrapper.find(".quality-section").exists()).toBe(true);
       expect(wrapper.find(".affix-section").exists()).toBe(true);
       expect(wrapper.find(".relic-potential-radar").exists()).toBe(true);
-      await wrapper.get('[aria-label="关闭培养详情"]').trigger("click");
+      await wrapper.findComponent({ name: "Drawer" }).vm.$emit("update:visible", false);
+      await flushPromises();
       expect(wrapper.find(".drawer-stub").exists()).toBe(false);
       expect(card.attributes("aria-expanded")).toBe("false");
     }

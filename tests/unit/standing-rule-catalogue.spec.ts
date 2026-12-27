@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it, vi } from "vitest";
 import bindings from "@/data/standing-rule-bindings.json";
 import fingerprints from "@/data/catalogue-mechanics-fingerprints.json";

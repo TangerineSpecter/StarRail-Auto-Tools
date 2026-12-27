@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { filterRelicSetOptions } from "@/features/build-planner/relic-set-search";
 

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { sortRelicSetsByTargetCount } from "@/features/catalogue/relic-target-chart";
 

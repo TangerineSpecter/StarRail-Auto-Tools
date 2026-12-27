@@ -1,8 +1,8 @@
 mod ftp;
 mod settings;
 mod sftp;
-mod snapshot;
-mod transport;
+pub(crate) mod snapshot;
+pub(crate) mod transport;
 mod webdav;
 
 use std::path::Path;

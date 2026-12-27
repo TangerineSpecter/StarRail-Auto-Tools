@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import {
   averageCharacterPotential,
@@ -11,6 +12,7 @@ import {
   letterGradeFromPotential,
   planQualityCompletion,
   planTargetSetIdsForSlot,
+  probabilitySubAboveScore,
   qualityTagFromScore,
   rankSlotReplacements,
   rerollPotential,
@@ -40,6 +42,16 @@ const sampleRelic = {
 };
 
 describe("relic-score core", () => {
+  it("recomputes upgrade odds after in-place weight changes", () => {
+    const weights = { SPD: 1 };
+    const before = probabilitySubAboveScore("HP", weights, 1);
+    expect(before).toBeGreaterThan(0);
+    weights.SPD = 0;
+    expect(probabilitySubAboveScore("HP", weights, 1)).toBe(0);
+    weights.SPD = 1;
+    expect(probabilitySubAboveScore("HP", weights, 1)).toBe(before);
+  });
+
   it("scores a crit DPS relic with non-zero weighted rolls and a letter grade", () => {
     const result = scoreRelic(sampleRelic, critWeights);
     expect(result.weightedRolls).toBeGreaterThan(0);

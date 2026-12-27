@@ -10,7 +10,8 @@ export function detectDevicePosture(): DevicePosture {
 
   const w = window.innerWidth;
   const h = window.innerHeight;
-  const isLandscape = w > h || Boolean(window.matchMedia?.("(orientation: landscape)").matches);
+  const isLandscape =
+    w !== h ? w > h : Boolean(window.matchMedia?.("(orientation: landscape)").matches);
 
   // Layout-size heuristic, not a hardware fold-state API. CSS consumes only data-posture.
   const isUnfolded = (w >= 800 && h >= 560) || (w >= 580 && h >= 800);

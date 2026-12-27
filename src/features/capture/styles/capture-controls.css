@@ -43,63 +43,6 @@
   text-transform: uppercase;
 }
 
-.signal-port {
-  position: absolute;
-  bottom: 12px;
-  color: rgba(36, 86, 166, 0.39);
-  font:
-    600 8px/1 "Bahnschrift",
-    sans-serif;
-  letter-spacing: 0.12em;
-}
-
-.port-a {
-  left: 14px;
-}
-
-.port-b {
-  right: 18px;
-}
-
-.direct-message {
-  display: flex;
-  min-height: 56px;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 13px;
-  border: 1px solid var(--line);
-  background: rgba(238, 244, 250, 0.58);
-}
-
-.message-index {
-  display: grid;
-  width: 31px;
-  height: 31px;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid rgba(36, 86, 166, 0.24);
-  color: var(--blue);
-  background: #fff;
-  font:
-    600 8px/1 "Bahnschrift",
-    sans-serif;
-  transform: rotate(45deg);
-}
-
-.direct-message div {
-  display: grid;
-  gap: 4px;
-}
-
-.direct-message strong {
-  font-size: 11px;
-}
-
-.direct-message small {
-  color: var(--muted);
-  font-size: 9px;
-}
-
 .capture-counts {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -437,8 +380,7 @@
   margin-bottom: 12px;
 }
 
-.field > span,
-.filter-matrix label > span {
+.field > span {
   color: var(--ink-soft);
   font-size: 9px;
 }
@@ -500,41 +442,6 @@ summary::-webkit-details-marker {
 summary i {
   color: var(--blue);
   font-style: normal;
-}
-
-.model-fields {
-  display: grid;
-  gap: 6px;
-  margin-bottom: 9px;
-}
-
-.model-fields input {
-  height: 30px;
-  font-size: 9px;
-}
-
-.secondary-action {
-  display: flex;
-  width: 100%;
-  height: 38px;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 13px;
-  border: 1px solid rgba(36, 86, 166, 0.24);
-  color: var(--blue);
-  background: #f1f6fc;
-  font-size: 10px;
-  font-weight: 600;
-  border-radius: var(--control-radius);
-}
-
-.secondary-action:hover:not(:disabled) {
-  background: #e8f1fb;
-}
-
-.secondary-action i {
-  color: var(--gold);
-  font: normal 16px/1 serif;
 }
 
 .capture-action-btn {

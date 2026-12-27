@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import definitions from "@/data/standing-rule-definitions.json";
 import rawCatalogue from "@/data/catalogue-mechanics.json";

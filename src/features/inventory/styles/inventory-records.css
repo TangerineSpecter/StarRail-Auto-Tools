@@ -97,25 +97,6 @@ input[type="checkbox"] {
   letter-spacing: -0.08em;
 }
 
-.data-tag {
-  display: inline-block;
-  margin-right: 3px;
-  padding: 3px 5px;
-  color: var(--blue);
-  background: var(--blue-soft);
-  font-size: 7px;
-}
-
-.data-tag.cyan {
-  color: #267c84;
-  background: rgba(69, 174, 183, 0.11);
-}
-
-.data-tag.danger {
-  color: #9c5a4e;
-  background: #fff0eb;
-}
-
 .detail-cell {
   text-align: center;
 }
@@ -164,38 +145,6 @@ input[type="checkbox"] {
 .table-empty small {
   color: var(--muted);
   font-size: 8px;
-}
-
-.table-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 2px 0;
-  color: var(--muted);
-  font-size: 8px;
-}
-
-.pagination {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.pagination button {
-  display: grid;
-  width: 28px;
-  height: 25px;
-  place-items: center;
-  border: 1px solid var(--line);
-  color: var(--blue);
-  background: #fff;
-}
-
-.pagination b {
-  color: var(--ink-soft);
-  font:
-    600 9px/1 "Bahnschrift",
-    sans-serif;
 }
 
 .loading-more {

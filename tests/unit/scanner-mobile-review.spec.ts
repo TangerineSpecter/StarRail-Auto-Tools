@@ -1,5 +1,5 @@
-import { flushPromises, mount } from "@vue/test-utils";
-import { describe, expect, it, vi } from "vitest";
+import { mount } from "@vue/test-utils";
+import { describe, expect, it } from "vitest";
 import ScannerFilterButton from "@/features/relic-scanner/ScannerFilterButton.vue";
 import MainStatReviewCards from "@/features/relic-scanner/MainStatReviewCards.vue";
 import { emptyScanReviewFilters } from "@/features/relic-scanner/scan-review";
@@ -55,8 +55,7 @@ describe("mobile scan review", () => {
     expect(wrapper.emitted("apply")?.[1]).toEqual([emptyScanReviewFilters()]);
   });
 
-  it("preserves every part and stat and supports button/keyboard paging and filter resets", async () => {
-    const scrollTo = vi.fn();
+  it("preserves every set, part, stat, and count in list layout and updates when filtered", async () => {
     const groups = [
       {
         setId: 101,
@@ -81,59 +80,22 @@ describe("mobile scan review", () => {
         parts: [{ slot: "LinkRope", stats: [{ mainStat: "ATK%", count: 1 }] }],
       },
     ];
-    vi.stubGlobal("matchMedia", () => ({ matches: true }));
-    let resized: () => void = () => {};
-    const disconnect = vi.fn();
-    vi.stubGlobal(
-      "ResizeObserver",
-      class {
-        constructor(callback: () => void) {
-          resized = callback;
-        }
-        observe() {}
-        disconnect = disconnect;
-      },
-    );
     const wrapper = mount(MainStatReviewCards, { props: { groups } });
-    const track = wrapper.get(".scanner-review-track");
-    let width = 300;
-    Object.defineProperty(track.element, "clientWidth", { get: () => width });
-    Object.defineProperty(track.element, "scrollTo", { value: scrollTo });
-    wrapper.findAll(".scanner-review-slide").forEach((slide, index) => {
-      vi.spyOn(slide.element, "getBoundingClientRect").mockImplementation(
-        () => ({ left: 300 * index }) as DOMRect,
-      );
-    });
+    expect(wrapper.findAll(".scanner-review-card")).toHaveLength(2);
+    expect(wrapper.text()).toContain("猎人");
+    expect(wrapper.text()).toContain("隧洞遗器 · 4件套");
+    expect(wrapper.text()).toContain("位面套装");
+    expect(wrapper.text()).toContain("位面饰品 · 2件套");
     expect(wrapper.text()).toContain("防御百分比");
     expect(wrapper.text()).toContain("生命百分比");
     expect(wrapper.text()).toContain("连结绳");
-    resized();
-    scrollTo.mockClear();
-    expect(wrapper.get('[aria-label="上一套遗器"]').attributes("disabled")).toBeDefined();
-    await wrapper.get('[aria-label="下一套遗器"]').trigger("click");
-    expect(scrollTo).toHaveBeenLastCalledWith({ left: 300, behavior: "instant" });
-    await track.trigger("keydown", { key: "ArrowRight" });
-    expect(scrollTo).toHaveBeenCalledTimes(2);
-    vi.spyOn(track.element, "getBoundingClientRect").mockImplementation(
-      () => ({ left: 300 }) as DOMRect,
+    expect(wrapper.text()).toContain("攻击百分比");
+    expect(wrapper.findAll(".scanner-review-card")[0]!.attributes("aria-label")).toBe(
+      "猎人，共 3 件待复核",
     );
-    await track.trigger("scroll");
-    expect(wrapper.text()).toContain("2 / 2");
-    expect(wrapper.get('[aria-label="下一套遗器"]').attributes("disabled")).toBeDefined();
-    width = 0;
-    resized();
-    await track.trigger("scroll");
-    expect(wrapper.text()).toContain("2 / 2");
-    width = 240;
-    resized();
-    expect(wrapper.text()).toContain("2 / 2");
     await wrapper.setProps({ groups: [groups[0]!] });
-    await flushPromises();
-    expect(wrapper.text()).toContain("1 / 1");
-    expect(wrapper.text()).toContain("按套装查看");
-    expect(scrollTo).toHaveBeenLastCalledWith({ left: 0, behavior: "instant" });
+    expect(wrapper.findAll(".scanner-review-card")).toHaveLength(1);
+    expect(wrapper.text()).not.toContain("位面套装");
     wrapper.unmount();
-    expect(disconnect).toHaveBeenCalledOnce();
-    vi.unstubAllGlobals();
   });
 });

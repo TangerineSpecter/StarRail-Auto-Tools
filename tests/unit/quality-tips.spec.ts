@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { qualityMainStatTip, qualityPassCountTip } from "@/features/build-planner/quality-tips";
 

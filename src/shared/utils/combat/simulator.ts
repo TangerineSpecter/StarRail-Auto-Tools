@@ -594,14 +594,33 @@ function canReduceToughness(
   return 0;
 }
 
-function createInitialAllies(inputs: CombatantInput[], config: SimulationConfig): AllyRuntime[] {
+interface PreparedCombatantData {
+  profile: CharacterCombatProfile;
+  equip: EquipmentCombatProfile;
+}
+
+function prepareTeamData(
+  inputs: CombatantInput[],
+  config: SimulationConfig,
+): PreparedCombatantData[] {
   const hasFireAlly = inputs.some((i) => i.element === "fire");
-  const allies: AllyRuntime[] = inputs.map((input) => {
-    const profile = buildCharacterCombatProfile(input);
-    const equip = resolveEquipmentCombatProfile(input, {
+  return inputs.map((input) => ({
+    profile: buildCharacterCombatProfile(input),
+    equip: resolveEquipmentCombatProfile(input, {
       targetHasFireWeakness: config.enemy.weaknessMatched || hasFireAlly,
       targetCount: config.enemy.targetCount,
-    });
+    }),
+  }));
+}
+
+function createInitialAllies(
+  inputs: CombatantInput[],
+  config: SimulationConfig,
+  prepared?: PreparedCombatantData[],
+): AllyRuntime[] {
+  const teamData = prepared ?? prepareTeamData(inputs, config);
+  const allies: AllyRuntime[] = inputs.map((input, idx) => {
+    const { profile, equip } = teamData[idx]!;
     let startEnergy = profile.usesSpecialUltResource ? 0 : profile.maxEnergy * 0.5;
     if (input.characterId === 1310) {
       startEnergy = Math.max(startEnergy, profile.maxEnergy * 0.5);
@@ -764,13 +783,15 @@ function gainEnergy(ally: AllyRuntime, baseAmount: number, ignoreErr = false) {
 export function runSingleBattle(
   inputs: CombatantInput[],
   config: SimulationConfig,
+  prepared?: PreparedCombatantData[],
+  recordLog = true,
 ): SimulationRunResult {
   const seed = config.seed ?? 20261127;
   const rng = scenarioRandom(seed);
   const horizonAv = actionAxisHorizon(config.cycles);
   const useTechniques = config.useTechniques !== false;
 
-  const allies = createInitialAllies(inputs, config);
+  const allies = createInitialAllies(inputs, config, prepared);
   const enemies = createInitialEnemies(config.enemy, allies, useTechniques);
   const carryId = pickPrimaryCarryId(allies);
 
@@ -779,6 +800,7 @@ export function runSingleBattle(
   const maxSp = allies.some((a) => a.input.characterId === 1306) ? 7 : 5;
   let stepCounter = 0;
   let breakCount = 0;
+  let cycle1Damage = 0;
   const logs: ActionLogEntry[] = [];
   const totalByKind = emptyDamageByKind();
 
@@ -793,7 +815,7 @@ export function runSingleBattle(
     actor: AllyRuntime,
     spec: SkillAttackSpec,
     options: { isSummon?: boolean; summonName?: string; superBreakOverride?: number } = {},
-  ): ActionLogEntry {
+  ): void {
     const spBefore = sp;
     const energyBefore = actor.energy;
     const hits: CombatHitRecord[] = [];
@@ -911,7 +933,7 @@ export function runSingleBattle(
     if (actor.input.characterId === 1310 && spec.id === actor.profile.enhancedSkill?.id) {
       enemies[centerIndex]!.fireWeaknessTurns = 2;
       implantedWeakness = true;
-      tags.push("挂火弱点");
+      if (recordLog) tags.push("挂火弱点");
     }
 
     // Dahlia trace 3: weakness implant -> +30% SPD & Fire extra 20 fixed toughness + 10% energy
@@ -922,7 +944,7 @@ export function runSingleBattle(
       if (actor.input.element === "fire") {
         extraFixedToughnessCenter = 20;
         gainEnergy(actor, actor.profile.maxEnergy * 0.1, true);
-        tags.push("大丽花追削韧+20");
+        if (recordLog) tags.push("大丽花追削韧+20");
       }
     }
 
@@ -993,14 +1015,16 @@ export function runSingleBattle(
         });
         addDamage(actor, "direct", directBd.actualDamage);
         directSum += directBd.actualDamage;
-        hits.push({
-          targetIndex: enemy.index,
-          damageKind: "direct",
-          element: spec.element,
-          amount: directBd.actualDamage,
-          didCrit: directBd.didCrit,
-          breakdown: directBd,
-        });
+        if (recordLog) {
+          hits.push({
+            targetIndex: enemy.index,
+            damageKind: "direct",
+            element: spec.element,
+            amount: directBd.actualDamage,
+            didCrit: directBd.didCrit,
+            breakdown: directBd,
+          });
+        }
       }
 
       // 2) Toughness reduction, Break & Exo-Break, Super Break
@@ -1021,7 +1045,7 @@ export function runSingleBattle(
             causedBreak = true;
             triggeredBreakThisAction = true;
             breakCount += 1;
-            tags.push("弱点击破");
+            if (recordLog) tags.push("弱点击破");
 
             // Enemy delayed by 25% on break (+ Fugue 15% + HMC 30% + Ruan Mei)
             let delayRatio = 0.25;
@@ -1049,16 +1073,18 @@ export function runSingleBattle(
             });
             addDamage(actor, "break", breakBd.actualDamage);
             breakSum += breakBd.actualDamage;
-            hits.push({
-              targetIndex: enemy.index,
-              damageKind: "break",
-              element: spec.element,
-              amount: breakBd.actualDamage,
-              didCrit: false,
-              causedBreak: true,
-              toughnessDelta: effTough,
-              breakdown: breakBd,
-            });
+            if (recordLog) {
+              hits.push({
+                targetIndex: enemy.index,
+                damageKind: "break",
+                element: spec.element,
+                amount: breakBd.actualDamage,
+                didCrit: false,
+                causedBreak: true,
+                toughnessDelta: effTough,
+                breakdown: breakBd,
+              });
+            }
 
             // On-break triggers: Fall of an Aeon DMG, Thief 4pc, Fugue E2 & Trace, Ruan Mei Talent, Himeko charge
             if (actor.equip.aeonBreakDmgBuff > 0) actor.aeonBreakDmgTurns = 2;
@@ -1119,7 +1145,7 @@ export function runSingleBattle(
             causedExoBreak = true;
             triggeredBreakThisAction = true;
             breakCount += 1;
-            tags.push("虚韧性二次击破");
+            if (recordLog) tags.push("虚韧性二次击破");
 
             const exoBreakBd = calculateBreakDamage({
               element: spec.element,
@@ -1138,16 +1164,18 @@ export function runSingleBattle(
             });
             addDamage(actor, "break", exoBreakBd.actualDamage);
             breakSum += exoBreakBd.actualDamage;
-            hits.push({
-              targetIndex: enemy.index,
-              damageKind: "break",
-              element: spec.element,
-              amount: exoBreakBd.actualDamage,
-              didCrit: false,
-              causedExoBreak: true,
-              toughnessDelta: effTough,
-              breakdown: exoBreakBd,
-            });
+            if (recordLog) {
+              hits.push({
+                targetIndex: enemy.index,
+                damageKind: "break",
+                element: spec.element,
+                amount: exoBreakBd.actualDamage,
+                didCrit: false,
+                causedExoBreak: true,
+                toughnessDelta: effTough,
+                breakdown: exoBreakBd,
+              });
+            }
             for (const mate of allies) {
               if (mate.input.characterId === 1003)
                 mate.himekoCharge = Math.min(3, mate.himekoCharge + 1);
@@ -1191,15 +1219,17 @@ export function runSingleBattle(
           if (sbBd.actualDamage > 0) {
             addDamage(actor, "superBreak", sbBd.actualDamage);
             superBreakSum += sbBd.actualDamage;
-            hits.push({
-              targetIndex: enemy.index,
-              damageKind: "superBreak",
-              element: spec.element,
-              amount: sbBd.actualDamage,
-              didCrit: false,
-              toughnessDelta: causedBreak || causedExoBreak ? undefined : effTough,
-              breakdown: sbBd,
-            });
+            if (recordLog) {
+              hits.push({
+                targetIndex: enemy.index,
+                damageKind: "superBreak",
+                element: spec.element,
+                amount: sbBd.actualDamage,
+                didCrit: false,
+                toughnessDelta: causedBreak || causedExoBreak ? undefined : effTough,
+                breakdown: sbBd,
+              });
+            }
           }
         }
       }
@@ -1245,14 +1275,16 @@ export function runSingleBattle(
       });
       addDamage(robin, "additional", addBd.actualDamage);
       additionalSum += addBd.actualDamage;
-      hits.push({
-        targetIndex: targetEnemy.index,
-        damageKind: "additional",
-        element: "physical",
-        amount: addBd.actualDamage,
-        didCrit: true,
-        breakdown: addBd,
-      });
+      if (recordLog) {
+        hits.push({
+          targetIndex: targetEnemy.index,
+          damageKind: "additional",
+          element: "physical",
+          amount: addBd.actualDamage,
+          didCrit: true,
+          breakdown: addBd,
+        });
+      }
       gainEnergy(robin, 2);
     }
 
@@ -1266,7 +1298,7 @@ export function runSingleBattle(
     ) {
       actor.combustionDelayCount += 1;
       actor.combustionCountdownAv += (ACTION_VALUE_BASE / 70) * 0.1;
-      tags.push("燃烧倒计时延后");
+      if (recordLog) tags.push("燃烧倒计时延后");
     }
 
     // Energy gain from skill & attack LC
@@ -1305,13 +1337,16 @@ export function runSingleBattle(
     ) {
       actor.fireflyE2Cooldown = 2;
       actor.nextAv = currentAv;
-      tags.push("2魂额外回合");
+      if (recordLog) tags.push("2魂额外回合");
     }
 
     // Count actions & log
     if (!options.isSummon) actor.actionsCount += 1;
     const totalDamage = directSum + breakSum + superBreakSum + additionalSum + dotSum;
     stepCounter += 1;
+    const cycle = actionCycleAt(currentAv);
+    if (cycle === 1) cycle1Damage += totalDamage;
+    if (!recordLog) return;
     const summaryParts: string[] = [];
     if (directSum > 0) summaryParts.push(`直伤 ${Math.round(directSum).toLocaleString()}`);
     if (breakSum > 0) summaryParts.push(`击破 ${Math.round(breakSum).toLocaleString()}`);
@@ -1323,7 +1358,7 @@ export function runSingleBattle(
 
     const entry: ActionLogEntry = {
       step: stepCounter,
-      cycle: actionCycleAt(currentAv),
+      cycle,
       actionValue: Number(currentAv.toFixed(1)),
       actorId: actor.input.characterId,
       actorName: actor.input.name,
@@ -1346,7 +1381,6 @@ export function runSingleBattle(
       summary: summaryParts.join(" · "),
     };
     logs.push(entry);
-    return entry;
   }
 
   function enemyHasDebuffTrigger(actor: AllyRuntime, spec: SkillAttackSpec): boolean {
@@ -1932,8 +1966,6 @@ export function runSingleBattle(
     }))
     .sort((a, b) => b.totalDamage - a.totalDamage);
 
-  // Compute "Standard 1-Combo / 1st-Cycle Rotation" damage from Cycle 1 (150 AV)
-  const cycle1Damage = logs.filter((l) => l.cycle === 1).reduce((sum, l) => sum + l.totalDamage, 0);
   const comboLabel =
     allies.length > 1 ? "首轮标准一套爆发（150 AV）" : "单人首轮循环预期（150 AV）";
 
@@ -1984,15 +2016,21 @@ export function runMonteCarloSimulation(
 ): MonteCarloSummary {
   const safeRuns = Math.max(4, Math.min(100, Math.round(runs)));
   const baseSeed = config.seed ?? 20261127;
+  const prepared = prepareTeamData(inputs, config);
   const results: SimulationRunResult[] = [];
 
   for (let i = 0; i < safeRuns; i++) {
     results.push(
-      runSingleBattle(inputs, {
-        ...config,
-        seed: (baseSeed + i * 7919) >>> 0,
-        deterministic: false,
-      }),
+      runSingleBattle(
+        inputs,
+        {
+          ...config,
+          seed: (baseSeed + i * 7919) >>> 0,
+          deterministic: false,
+        },
+        prepared,
+        false,
+      ),
     );
   }
 
@@ -2037,17 +2075,23 @@ export function runMonteCarloSimulation(
     }))
     .sort((a, b) => b.totalDamage - a.totalDamage);
 
-  // Pick median-closest run as representative demo log
+  // Pick median-closest run and re-simulate only that winning seed with full logs.
   const medianDamage = percentile(totals, 0.5);
-  let sampleRun = results[0]!;
-  let minDiff = Math.abs(sampleRun.totalDamage - medianDamage);
-  for (const r of results) {
-    const diff = Math.abs(r.totalDamage - medianDamage);
+  let sampleIdx = 0;
+  let minDiff = Math.abs(results[0]!.totalDamage - medianDamage);
+  for (let i = 1; i < results.length; i++) {
+    const diff = Math.abs(results[i]!.totalDamage - medianDamage);
     if (diff < minDiff) {
       minDiff = diff;
-      sampleRun = r;
+      sampleIdx = i;
     }
   }
+  const sampleRun = runSingleBattle(
+    inputs,
+    { ...config, seed: (baseSeed + sampleIdx * 7919) >>> 0, deterministic: false },
+    prepared,
+    true,
+  );
 
   // 1 / 3 / 5 / 10 cycle comparison
   const cycleComparisons: CycleDamageComparison[] = [];
@@ -2071,12 +2115,17 @@ export function runMonteCarloSimulation(
         const subTotals: number[] = [];
         let subActions = 0;
         for (let i = 0; i < subRuns; i++) {
-          const r = runSingleBattle(inputs, {
-            ...config,
-            cycles: c,
-            seed: (baseSeed + c * 997 + i * 7919) >>> 0,
-            deterministic: false,
-          });
+          const r = runSingleBattle(
+            inputs,
+            {
+              ...config,
+              cycles: c,
+              seed: (baseSeed + c * 997 + i * 7919) >>> 0,
+              deterministic: false,
+            },
+            prepared,
+            false,
+          );
           subTotals.push(r.totalDamage);
           subActions += r.totalActions;
         }

@@ -1,5 +1,4 @@
 @media (max-width: 1080px) {
-  .protocol-label,
   .route-line {
     display: none;
   }
@@ -39,7 +38,6 @@ h2 {
 }
 .sidebar-copy,
 .panel-description,
-.direct-message strong,
 .sync-ledger span,
 .sync-ledger strong,
 .archive-meta strong,
@@ -57,18 +55,12 @@ h2 {
   font-size: 26px;
 }
 
-.secondary-action,
-.danger-action,
-.ghost-action,
 .filter-submit,
 .filter-reset {
   min-height: 42px;
   font-size: 13px;
 }
-.secondary-action {
-  height: 46px;
-  padding-inline: 15px;
-}
+
 .archive-actions {
   gap: 10px;
 }
@@ -81,9 +73,6 @@ h2 {
 .archive-sidebar .capture-action-btn span {
   width: 68px;
   text-align: left;
-}
-.sidebar-clear {
-  margin-top: 12px;
 }
 
 .p-inputtext,
@@ -136,10 +125,7 @@ td {
 .rarity {
   font-size: 11px;
 }
-.data-tag {
-  padding: 5px 8px;
-  font-size: 11px;
-}
+
 .row-action {
   min-height: 36px;
   padding: 5px 9px;
@@ -424,19 +410,8 @@ td {
   background: #e8f0fb;
   color: var(--blue);
 }
-.table-footer,
 .app-footer {
   font-size: 12px;
-}
-.pagination {
-  gap: 10px;
-}
-.pagination .p-button {
-  width: 36px;
-  height: 36px;
-}
-.pagination b {
-  font-size: 13px;
 }
 
 .build-drawer header small,
@@ -446,7 +421,6 @@ td {
 .build-cavern-mode-field > span,
 .target-row label,
 .main-stat-grid legend,
-.include-equipped,
 .target-column-headings {
   font-size: 12px;
 }

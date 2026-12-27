@@ -201,7 +201,8 @@ pub fn normalize_import(import: &mut InventoryImport) -> NormalizationReport {
         } else {
             report.unknown("光锥", light_cone.id);
         }
-        light_cone.equipped_character_id = location_id(&light_cone.location);
+        light_cone.equipped_character_id =
+            resolve_equipped_character_id(&light_cone.location, light_cone.equipped_character_id);
         light_cone.location =
             normalize_location(&light_cone.location, &imported_character_names, &mut report);
     }
@@ -235,7 +236,8 @@ fn normalize_relic(
     if let Some(stats) = &mut relic.preview_substats {
         normalize_substats(stats);
     }
-    relic.equipped_character_id = location_id(&relic.location);
+    relic.equipped_character_id =
+        resolve_equipped_character_id(&relic.location, relic.equipped_character_id);
     relic.location = normalize_location(&relic.location, imported_character_names, report);
 }
 
@@ -270,6 +272,7 @@ fn normalize_location(
 /// Exporter locations are character ids (`"8006"`, `"1224"`). Name reverse-lookup is
 /// only used for unique names — multi-path protagonists (开拓者 / 三月七) share one
 /// display name across several ids, so an ambiguous name never wins an id.
+#[cfg(test)]
 pub fn location_id(location: &str) -> Option<u32> {
     if location.is_empty() {
         return None;

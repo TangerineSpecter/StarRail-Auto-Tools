@@ -48,6 +48,30 @@ where
         .map_err(|error| AppError::Database(format!("后台数据库任务失败：{error}")))?
 }
 
+macro_rules! db_cmd {
+    ($name:ident() -> $ret:ty => $method:ident()) => {
+        #[tauri::command]
+        pub async fn $name(store: State<'_, InventoryStore>) -> Result<$ret, AppError> {
+            let store = store.inner().clone();
+            run_db_blocking(move || store.$method()).await
+        }
+    };
+    ($name:ident($arg:ident: $aty:ty) -> $ret:ty => $method:ident(ref)) => {
+        #[tauri::command]
+        pub async fn $name($arg: $aty, store: State<'_, InventoryStore>) -> Result<$ret, AppError> {
+            let store = store.inner().clone();
+            run_db_blocking(move || store.$method(&$arg)).await
+        }
+    };
+    ($name:ident($($arg:ident: $aty:ty),+) -> $ret:ty => $method:ident) => {
+        #[tauri::command]
+        pub async fn $name($($arg: $aty,)+ store: State<'_, InventoryStore>) -> Result<$ret, AppError> {
+            let store = store.inner().clone();
+            run_db_blocking(move || store.$method($($arg),+)).await
+        }
+    };
+}
+
 #[cfg(desktop)]
 #[tauri::command]
 pub async fn export_diagnostic_log(
@@ -533,14 +557,7 @@ pub async fn advise_character_build(
     advisor::advise_character_build(settings, store, request).await
 }
 
-#[tauri::command]
-pub async fn get_cached_character_build_advice(
-    character_id: u32,
-    store: State<'_, InventoryStore>,
-) -> Result<Option<CharacterBuildAdvice>, AppError> {
-    let store = store.inner().clone();
-    run_db_blocking(move || store.build_advice(character_id)).await
-}
+db_cmd!(get_cached_character_build_advice(character_id: u32) -> Option<CharacterBuildAdvice> => build_advice);
 
 #[tauri::command]
 pub fn save_game_launch_settings(
@@ -588,22 +605,8 @@ pub fn get_inventory_summary(
     store.summary()
 }
 
-#[tauri::command]
-pub async fn list_relics(
-    filter: RelicFilter,
-    store: State<'_, InventoryStore>,
-) -> Result<PagedResult<RelicListItem>, AppError> {
-    let store = store.inner().clone();
-    run_db_blocking(move || store.list_relics(&filter)).await
-}
-
-#[tauri::command]
-pub async fn get_inventory_equipment_counts(
-    store: State<'_, InventoryStore>,
-) -> Result<InventoryEquipmentCounts, AppError> {
-    let store = store.inner().clone();
-    run_db_blocking(move || store.equipment_counts()).await
-}
+db_cmd!(list_relics(filter: RelicFilter) -> PagedResult<RelicListItem> => list_relics(ref));
+db_cmd!(get_inventory_equipment_counts() -> InventoryEquipmentCounts => equipment_counts());
 
 #[tauri::command]
 pub fn get_relic_main_stat_scan_plan_count(
@@ -612,50 +615,11 @@ pub fn get_relic_main_stat_scan_plan_count(
     store.build_plan_count()
 }
 
-#[tauri::command]
-pub async fn scan_relics_by_main_stat(
-    page: PageQuery,
-    store: State<'_, InventoryStore>,
-) -> Result<RelicMainStatScanResult, AppError> {
-    let store = store.inner().clone();
-    run_db_blocking(move || store.scan_relics_by_main_stat(&page)).await
-}
-
-#[tauri::command]
-pub async fn scan_relics_by_main_stat_grouped(
-    store: State<'_, InventoryStore>,
-) -> Result<RelicMainStatGroupedResult, AppError> {
-    let store = store.inner().clone();
-    run_db_blocking(move || store.scan_relics_by_main_stat_grouped()).await
-}
-
-#[tauri::command]
-pub async fn list_light_cones(
-    filter: LightConeFilter,
-    store: State<'_, InventoryStore>,
-) -> Result<PagedResult<LightConeListItem>, AppError> {
-    let store = store.inner().clone();
-    run_db_blocking(move || store.list_light_cones(&filter)).await
-}
-
-#[tauri::command]
-pub async fn list_characters(
-    filter: CharacterFilter,
-    store: State<'_, InventoryStore>,
-) -> Result<PagedResult<crate::inventory::CharacterListItem>, AppError> {
-    let store = store.inner().clone();
-    run_db_blocking(move || store.list_characters(&filter)).await
-}
-
-#[tauri::command]
-pub async fn get_inventory_detail(
-    kind: InventoryKind,
-    id: u32,
-    store: State<'_, InventoryStore>,
-) -> Result<InventoryDetail, AppError> {
-    let store = store.inner().clone();
-    run_db_blocking(move || store.detail(kind, id)).await
-}
+db_cmd!(scan_relics_by_main_stat(page: PageQuery) -> RelicMainStatScanResult => scan_relics_by_main_stat(ref));
+db_cmd!(scan_relics_by_main_stat_grouped() -> RelicMainStatGroupedResult => scan_relics_by_main_stat_grouped());
+db_cmd!(list_light_cones(filter: LightConeFilter) -> PagedResult<LightConeListItem> => list_light_cones(ref));
+db_cmd!(list_characters(filter: CharacterFilter) -> PagedResult<crate::inventory::CharacterListItem> => list_characters(ref));
+db_cmd!(get_inventory_detail(kind: InventoryKind, id: u32) -> InventoryDetail => detail);
 
 #[tauri::command]
 pub fn list_relic_sets(
@@ -672,13 +636,7 @@ pub fn get_character_build_plan(
     store.build_plan(character_id)
 }
 
-#[tauri::command]
-pub async fn get_build_dashboard(
-    store: State<'_, InventoryStore>,
-) -> Result<Vec<crate::inventory::BuildDashboardEntry>, AppError> {
-    let store = store.inner().clone();
-    run_db_blocking(move || store.build_dashboard()).await
-}
+db_cmd!(get_build_dashboard() -> Vec<crate::inventory::BuildDashboardEntry> => build_dashboard());
 
 #[tauri::command]
 pub fn reorder_build_dashboard(
@@ -697,30 +655,9 @@ pub fn set_build_dashboard_pinned(
     store.set_build_dashboard_pinned(character_id, pinned)
 }
 
-#[tauri::command]
-pub async fn list_relic_set_recommended_characters(
-    set_id: u32,
-    store: State<'_, InventoryStore>,
-) -> Result<Vec<RelicSetRecommendedCharacter>, AppError> {
-    let store = store.inner().clone();
-    run_db_blocking(move || store.recommended_characters_for_relic_set(set_id)).await
-}
-
-#[tauri::command]
-pub async fn list_relic_set_target_counts(
-    store: State<'_, InventoryStore>,
-) -> Result<Vec<RelicSetTargetCount>, AppError> {
-    let store = store.inner().clone();
-    run_db_blocking(move || store.relic_set_target_counts()).await
-}
-
-#[tauri::command]
-pub async fn list_relic_set_farming_profiles(
-    store: State<'_, InventoryStore>,
-) -> Result<Vec<RelicSetFarmingProfile>, AppError> {
-    let store = store.inner().clone();
-    run_db_blocking(move || store.relic_set_farming_profiles()).await
-}
+db_cmd!(list_relic_set_recommended_characters(set_id: u32) -> Vec<RelicSetRecommendedCharacter> => recommended_characters_for_relic_set);
+db_cmd!(list_relic_set_target_counts() -> Vec<RelicSetTargetCount> => relic_set_target_counts());
+db_cmd!(list_relic_set_farming_profiles() -> Vec<RelicSetFarmingProfile> => relic_set_farming_profiles());
 
 #[tauri::command]
 pub fn save_character_build_plan(
@@ -787,14 +724,7 @@ pub async fn get_relic_optimizer_context(
     run_db_blocking(move || store.relic_optimizer_context(character_id)).await
 }
 
-#[tauri::command]
-pub async fn list_teams(
-    filter: TeamFilter,
-    store: State<'_, InventoryStore>,
-) -> Result<PagedResult<Team>, AppError> {
-    let store = store.inner().clone();
-    run_db_blocking(move || store.list_teams(&filter)).await
-}
+db_cmd!(list_teams(filter: TeamFilter) -> PagedResult<Team> => list_teams(ref));
 
 #[tauri::command]
 pub fn upsert_character_build_score(

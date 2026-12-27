@@ -54,7 +54,7 @@ fn load_optimizer_relics(
     connection: &Connection,
     character_id: u32,
 ) -> Result<Vec<RelicOptimizerRelic>, AppError> {
-    let mut statement = connection.prepare(
+    let mut statement = connection.prepare_cached(
         "SELECT relics.item_id, relics.set_id, relics.name, relics.set_name, relics.slot,
                 relics.rarity, relics.level, relics.main_stat, relics.main_stat_value,
                 relics.location, relics.equipped_character_id, relics.locked, relics.discard,

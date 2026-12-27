@@ -1242,14 +1242,6 @@ async function sync() {
   border-bottom: 1px solid #f1f5f9;
 }
 
-.help-sheet-header {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
 .sheet-title-text h3 {
   margin: 0;
   font-size: 18px;

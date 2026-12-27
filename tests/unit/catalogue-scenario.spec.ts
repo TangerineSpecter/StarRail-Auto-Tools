@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import type { ScenarioData, ScenarioInput } from "@/shared/contracts/catalogue-mechanisms";
 import { executeScenario, explainAbility, scenarioRandom } from "@/shared/utils/catalogue-scenario";

@@ -51,7 +51,7 @@ export function simulateStaticActionAxis(input: StaticActionAxisInput): StaticAc
     events.push({
       ordinal: events.length + 1,
       actionValue: nextActionValue,
-      cycle: actionCycleAt(nextActionValue),
+      cycle: Math.min(input.cycles, actionCycleAt(nextActionValue)),
       initialAdvanceApplied: events.length === 0 && initialAdvance > 0,
     });
     nextActionValue += interval;
@@ -61,7 +61,18 @@ export function simulateStaticActionAxis(input: StaticActionAxisInput): StaticAc
 }
 
 export function countStaticActions(input: StaticActionAxisInput): number {
-  return simulateStaticActionAxis(input).length;
+  assertPositiveFinite(input.speed, "速度");
+  const horizon = actionAxisHorizon(input.cycles);
+  const initialAdvance = input.initialAdvance ?? 0;
+  if (!Number.isFinite(initialAdvance) || initialAdvance < 0 || initialAdvance > 1) {
+    throw new RangeError("开局行动提前必须在 0～1 之间");
+  }
+  const interval = ACTION_VALUE_NUMERATOR / input.speed;
+  const first = interval * (1 - initialAdvance);
+  if (first > horizon + 1e-9) return 0;
+  const count = Math.floor((horizon + 1e-9 - first) / interval) + 1;
+  if (count > MAX_SIMULATED_ACTIONS) throw new RangeError("行动次数超出安全上限");
+  return count;
 }
 
 export function cycleBoundaries(cycles: number): number[] {

@@ -667,23 +667,7 @@ button.catalogue-card:hover .relic-effect-row {
   font-size: 12px;
   line-height: 1.7;
 }
-.character-table-avatar {
-  width: 34px;
-  height: 34px;
-  vertical-align: middle;
-  object-fit: cover;
-  border: 1px solid rgba(36, 86, 166, 0.25);
-  background: #e8eef6;
-  border-radius: 2px;
-}
-.character-detail-avatar {
-  width: 62px;
-  height: 62px;
-  object-fit: cover;
-  border: 1px solid #6c99cd;
-  background: #e8eef6;
-  border-radius: 2px;
-}
+
 /* 角色卡片网格与电影级高冲击力排版 */
 .character-catalogue-grid {
   display: grid;
@@ -1830,7 +1814,6 @@ button.catalogue-card:hover .relic-effect-row {
   .standing-stat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .trace-stat-list,
   .trace-node-grid {
     grid-template-columns: 1fr;
   }

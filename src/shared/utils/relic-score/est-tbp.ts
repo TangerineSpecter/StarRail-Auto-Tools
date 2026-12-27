@@ -206,6 +206,86 @@ function getOpenersForMainStat(mainStat: string): readonly CachedOpener[] {
   return openers;
 }
 
+interface CachedTailCdf {
+  scores: Float64Array;
+  tails: Float64Array;
+}
+
+const TAIL_CDF_CACHE_LIMIT = 512;
+const tailCdfCache = new Map<string, CachedTailCdf>();
+
+function buildTailCdf(mainStat: string, weights: Record<string, number>): CachedTailCdf {
+  const openers = getOpenersForMainStat(mainStat);
+  const weightByKey: Record<string, number> = {};
+  for (const key of SUBSTAT_KEYS) {
+    const w = effectiveWeight(key, weights);
+    weightByKey[key] = w > 0 ? w : 0;
+  }
+
+  // Collapse openers with identical sorted weight 4-tuples (usually 495 -> 10..35 groups).
+  const grouped = new Map<string, { w0: number; w1: number; w2: number; w3: number; p: number }>();
+  for (const opener of openers) {
+    const arr = [
+      weightByKey[opener.k0] ?? 0,
+      weightByKey[opener.k1] ?? 0,
+      weightByKey[opener.k2] ?? 0,
+      weightByKey[opener.k3] ?? 0,
+    ].sort((a, b) => a - b);
+    const key = `${arr[0]},${arr[1]},${arr[2]},${arr[3]}`;
+    const entry = grouped.get(key);
+    if (entry) entry.p += opener.pInitial;
+    else
+      grouped.set(key, { w0: arr[0]!, w1: arr[1]!, w2: arr[2]!, w3: arr[3]!, p: opener.pInitial });
+  }
+
+  // Accumulate probability mass per discrete score bucket (rounded to 1e-9 to avoid FP drift).
+  const massByScore = new Map<number, number>();
+  for (const { w0, w1, w2, w3, p } of grouped.values()) {
+    if (w3 === 0) {
+      massByScore.set(0, (massByScore.get(0) ?? 0) + p);
+      continue;
+    }
+    for (const pattern of ALL_UPGRADE_PATTERNS) {
+      const score = w0 * pattern.r0 + w1 * pattern.r1 + w2 * pattern.r2 + w3 * pattern.r3;
+      const bucket = Math.round(score * 1e9) / 1e9;
+      massByScore.set(bucket, (massByScore.get(bucket) ?? 0) + p * pattern.weightedProb);
+    }
+  }
+
+  const sortedEntries = [...massByScore.entries()].sort((a, b) => a[0] - b[0]);
+  const n = sortedEntries.length;
+  const scores = new Float64Array(n);
+  const tails = new Float64Array(n);
+  let suffix = 0;
+  for (let i = n - 1; i >= 0; i -= 1) {
+    scores[i] = sortedEntries[i]![0];
+    suffix += sortedEntries[i]![1];
+    tails[i] = Math.min(1, Math.max(0, suffix));
+  }
+  return { scores, tails };
+}
+
+function getTailCdf(mainStat: string, weights: Record<string, number>): CachedTailCdf {
+  // Plans can edit the same weights object in place. Always key by effective values.
+  let cacheKey = mainStat;
+  for (let i = 0; i < SUBSTAT_KEYS.length; i += 1) {
+    const key = SUBSTAT_KEYS[i]!;
+    if (key === mainStat) continue;
+    const w = effectiveWeight(key, weights);
+    if (w > 0) cacheKey += `|${i}:${w}`;
+  }
+  let cdf = tailCdfCache.get(cacheKey);
+  if (!cdf) {
+    cdf = buildTailCdf(mainStat, weights);
+    if (tailCdfCache.size >= TAIL_CDF_CACHE_LIMIT) {
+      const oldest = tailCdfCache.keys().next().value;
+      if (oldest !== undefined) tailCdfCache.delete(oldest);
+    }
+    tailCdfCache.set(cacheKey, cdf);
+  }
+  return cdf;
+}
+
 /**
  * Probability that a random same-slot/main 5★ relic scores strictly above scoreToBeat.
  */
@@ -214,43 +294,16 @@ export function probabilitySubAboveScore(
   weights: Record<string, number>,
   scoreToBeat: number,
 ): number {
-  const openers = getOpenersForMainStat(mainStat);
+  const { scores, tails } = getTailCdf(mainStat, weights);
   const threshold = scoreToBeat + 1e-9;
-  const weightByKey: Record<string, number> = {};
-  for (const key of SUBSTAT_KEYS) {
-    const w = effectiveWeight(key, weights);
-    weightByKey[key] = w > 0 ? w : 0;
+  let lo = 0;
+  let hi = scores.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (scores[mid]! <= threshold) lo = mid + 1;
+    else hi = mid;
   }
-
-  let totalP = 0;
-  for (const opener of openers) {
-    const w0 = weightByKey[opener.k0] ?? 0;
-    const w1 = weightByKey[opener.k1] ?? 0;
-    const w2 = weightByKey[opener.k2] ?? 0;
-    const w3 = weightByKey[opener.k3] ?? 0;
-
-    // Fast upper-bound prune: best possible score puts all 5 upgrades on the max-weighted line.
-    const maxW = Math.max(w0, w1, w2, w3);
-    if ((w0 + w1 + w2 + w3 + 5 * maxW) * 0.9 <= threshold) continue;
-
-    // Fast lower-bound accept: even 4 upgrades on the min-weighted line beat threshold.
-    const minW = Math.min(w0, w1, w2, w3);
-    if ((w0 + w1 + w2 + w3 + 4 * minW) * 0.9 > threshold) {
-      totalP += opener.pInitial;
-      continue;
-    }
-
-    let openerProb = 0;
-    for (const pattern of ALL_UPGRADE_PATTERNS) {
-      const score = w0 * pattern.r0 + w1 * pattern.r1 + w2 * pattern.r2 + w3 * pattern.r3;
-      if (score > threshold) {
-        openerProb += pattern.weightedProb;
-      }
-    }
-    totalP += opener.pInitial * openerProb;
-  }
-
-  return Math.min(1, Math.max(0, totalP));
+  return lo < tails.length ? tails[lo]! : 0;
 }
 
 function estimateTbpFromScore(

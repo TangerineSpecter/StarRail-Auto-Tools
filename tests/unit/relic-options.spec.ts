@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { formatStatValue, pathLabel, statLabel } from "@/shared/catalogue/relic-options";
 

@@ -1,5 +1,9 @@
 // Shared standing-stat calculation for inventory details and build planning.
-import { reviewedStandingRules, type StandingEquipment } from "./standing-rule-catalogue";
+import {
+  reviewedStandingRules,
+  standingConversionValue,
+  type StandingEquipment,
+} from "./standing-rule-catalogue";
 export type StaticStatValue = {
   key: string;
   value: number;
@@ -40,26 +44,31 @@ type Accumulator = {
   baseSpeed: number;
   speed: number;
   speedPercent: number;
-  percent: Record<string, number>;
+  percent: Float64Array;
 };
 
-const percentLabels: Record<string, { key: string; label: string }> = {
-  "CRIT Rate": { key: "critRate", label: "暴击率" },
-  "CRIT DMG": { key: "critDmg", label: "暴击伤害" },
-  "Effect Hit Rate": { key: "effectHitRate", label: "效果命中" },
-  "Effect RES": { key: "effectRes", label: "效果抵抗" },
-  "Break Effect": { key: "breakEffect", label: "击破特攻" },
-  "Outgoing Healing Boost": { key: "healingBoost", label: "治疗量加成" },
-  "Energy Regeneration Rate": { key: "energyRegen", label: "能量恢复效率" },
-  "Physical DMG Boost": { key: "physicalDmg", label: "物理伤害提高" },
-  "Fire DMG Boost": { key: "fireDmg", label: "火属性伤害提高" },
-  "Ice DMG Boost": { key: "iceDmg", label: "冰属性伤害提高" },
-  "Lightning DMG Boost": { key: "lightningDmg", label: "雷属性伤害提高" },
-  "Wind DMG Boost": { key: "windDmg", label: "风属性伤害提高" },
-  "Quantum DMG Boost": { key: "quantumDmg", label: "量子属性伤害提高" },
-  "Imaginary DMG Boost": { key: "imaginaryDmg", label: "虚数属性伤害提高" },
-  "All-Type RES PEN": { key: "resPen", label: "全属性抗性穿透" },
-};
+const PERCENT_DEFS: ReadonlyArray<readonly [string, string, string]> = [
+  ["CRIT Rate", "critRate", "暴击率"],
+  ["CRIT DMG", "critDmg", "暴击伤害"],
+  ["Effect Hit Rate", "effectHitRate", "效果命中"],
+  ["Effect RES", "effectRes", "效果抵抗"],
+  ["Break Effect", "breakEffect", "击破特攻"],
+  ["Outgoing Healing Boost", "healingBoost", "治疗量加成"],
+  ["Energy Regeneration Rate", "energyRegen", "能量恢复效率"],
+  ["Physical DMG Boost", "physicalDmg", "物理伤害提高"],
+  ["Fire DMG Boost", "fireDmg", "火属性伤害提高"],
+  ["Ice DMG Boost", "iceDmg", "冰属性伤害提高"],
+  ["Lightning DMG Boost", "lightningDmg", "雷属性伤害提高"],
+  ["Wind DMG Boost", "windDmg", "风属性伤害提高"],
+  ["Quantum DMG Boost", "quantumDmg", "量子属性伤害提高"],
+  ["Imaginary DMG Boost", "imaginaryDmg", "虚数属性伤害提高"],
+  ["All-Type RES PEN", "resPen", "全属性抗性穿透"],
+];
+const PERCENT_INDEX = new Map<string, number>(PERCENT_DEFS.map(([k], i) => [k, i]));
+const CRIT_RATE_IDX = 0;
+const CRIT_DMG_IDX = 1;
+const EHR_IDX = 2;
+const ERR_IDX = 6;
 
 const traceKeyAliases: Record<string, string> = {
   生命值: "HP%",
@@ -84,8 +93,23 @@ const traceKeyAliases: Record<string, string> = {
 
 const BASE_SPEED_KEY = "Base SPD";
 
+const canonicalKeys = new Set([
+  "HP",
+  "HP%",
+  "ATK",
+  "ATK%",
+  "DEF",
+  "DEF%",
+  "SPD",
+  "SPD%",
+  BASE_SPEED_KEY,
+  ...PERCENT_DEFS.map(([k]) => k),
+]);
+
 function normalizeKey(key: string): string {
+  if (canonicalKeys.has(key)) return key;
   const trimmedKey = key.trim();
+  if (canonicalKeys.has(trimmedKey)) return trimmedKey;
   const compactKey = trimmedKey.replace(/\s+/g, "");
   return traceKeyAliases[compactKey] ?? trimmedKey.replace(/_$/, "");
 }
@@ -103,8 +127,10 @@ function addStat(accumulator: Accumulator, rawKey: string, value: number) {
   else if (key === BASE_SPEED_KEY) accumulator.baseSpeed += value;
   else if (key === "SPD") accumulator.speed += value;
   else if (key === "SPD%") accumulator.speedPercent += value / 100;
-  else if (percentLabels[key])
-    accumulator.percent[key] = (accumulator.percent[key] ?? 0) + value / 100;
+  else {
+    const idx = PERCENT_INDEX.get(key);
+    if (idx !== undefined) accumulator.percent[idx] += value / 100;
+  }
 }
 
 function addTraceStat(accumulator: Accumulator, stat: StaticStatValue) {
@@ -195,32 +221,44 @@ function normalizeEffectClause(clause: string): string {
     .trim();
 }
 
+const singleEffectStatCache = new Map<string, readonly StaticStatValue[]>();
+
+function parseSingleEffectStats(effect: string): readonly StaticStatValue[] {
+  const cached = singleEffectStatCache.get(effect);
+  if (cached) return cached;
+  const stats: StaticStatValue[] = [];
+  for (const rawClause of effect.trim().split(/[。；，]/u)) {
+    const clause = rawClause.trim();
+    if (!clause) continue;
+    if (isConditionalClause(clause)) break;
+
+    const normalized = normalizeEffectClause(clause);
+    const definition = setStatPatterns.find(({ pattern }) => pattern.test(normalized));
+    if (!definition) continue;
+
+    const value = Number(normalized.match(definition.pattern)?.[1]);
+    if (Number.isFinite(value)) {
+      stats.push({
+        key: definition.key,
+        value: definition.percentage === false ? value : value / 100,
+      });
+    }
+  }
+  singleEffectStatCache.set(effect, stats);
+  return stats;
+}
+
 /**
  * Parse unconditional standing bonuses from set/light-cone effect text.
  * Collects consecutive leading stat grants and stops at the first combat condition.
  */
 export function staticSetStats(effects: string[]): StaticStatValue[] {
-  return effects.flatMap((effect) => {
-    const stats: StaticStatValue[] = [];
-    for (const rawClause of effect.trim().split(/[。；，]/u)) {
-      const clause = rawClause.trim();
-      if (!clause) continue;
-      if (isConditionalClause(clause)) break;
-
-      const normalized = normalizeEffectClause(clause);
-      const definition = setStatPatterns.find(({ pattern }) => pattern.test(normalized));
-      if (!definition) continue;
-
-      const value = Number(normalized.match(definition.pattern)?.[1]);
-      if (Number.isFinite(value)) {
-        stats.push({
-          key: definition.key,
-          value: definition.percentage === false ? value : value / 100,
-        });
-      }
-    }
-    return stats;
-  });
+  const out: StaticStatValue[] = [];
+  for (const effect of effects) {
+    const parsed = parseSingleEffectStats(effect);
+    for (let i = 0; i < parsed.length; i += 1) out.push(parsed[i]!);
+  }
+  return out;
 }
 
 /** Resolve the skill description for a light cone at the given superimposition (1–5). */
@@ -236,18 +274,23 @@ export function lightConeSkillEffect(
 
 function addStaticSetConversions(accumulator: Accumulator, effects: string[]) {
   for (const effect of effects) {
-    const match = effect.match(
-      /提高装备者等同于当前效果命中\s*(\d+(?:\.\d+)?)\s*%\s*的攻击力，最多提高\s*(\d+(?:\.\d+)?)\s*%/u,
-    );
-    if (!match) continue;
+    for (const rawClause of effect.trim().split(/[。；]/u)) {
+      const clause = rawClause.trim();
+      if (!clause) continue;
+      if (isConditionalClause(clause)) break;
+      const match = clause.match(
+        /提高装备者等同于当前效果命中\s*(\d+(?:\.\d+)?)\s*%\s*的攻击力，最多提高\s*(\d+(?:\.\d+)?)\s*%/u,
+      );
+      if (!match) continue;
 
-    const ratio = Number(match[1]) / 100;
-    const cap = Number(match[2]) / 100;
-    if (!Number.isFinite(ratio) || !Number.isFinite(cap)) continue;
-    accumulator.attackPercent += Math.min(
-      (accumulator.percent["Effect Hit Rate"] ?? 0) * ratio,
-      cap,
-    );
+      const ratio = Number(match[1]) / 100;
+      const cap = Number(match[2]) / 100;
+      if (!Number.isFinite(ratio) || !Number.isFinite(cap)) continue;
+      accumulator.attackPercent += Math.min(
+        Math.max(0, accumulator.percent[EHR_IDX]!) * ratio,
+        cap,
+      );
+    }
   }
 }
 
@@ -270,7 +313,7 @@ function accumulateStandingStats(input: StandingStatsInput): Accumulator {
     baseSpeed: 0,
     speed: 0,
     speedPercent: 0,
-    percent: {},
+    percent: new Float64Array(PERCENT_DEFS.length),
   };
 
   for (const relic of input.relics) {
@@ -287,12 +330,12 @@ function accumulateStandingStats(input: StandingStatsInput): Accumulator {
       const inputValue =
         conversion.inputKey === "Max Energy"
           ? input.equipment.entityStats?.[conversion.inputKey]
-          : (accumulator.percent[conversion.inputKey] ?? 0);
+          : (() => {
+              const idx = PERCENT_INDEX.get(conversion.inputKey);
+              return idx === undefined ? 0 : accumulator.percent[idx]!;
+            })();
       if (inputValue === undefined) continue;
-      const value = Math.min(
-        Math.max(0, inputValue - conversion.inputOffset) * conversion.ratio,
-        conversion.cap,
-      );
+      const value = standingConversionValue(conversion, inputValue);
       addTraceStat(accumulator, { key: conversion.key, value });
     }
   } else {
@@ -353,28 +396,29 @@ export function calculateStandingStats(input: StandingStatsInput): StandingStat[
     {
       key: "critRate",
       label: "暴击率",
-      value: truncatePercent((0.05 + (accumulator.percent["CRIT Rate"] ?? 0)) * 100),
+      value: truncatePercent((0.05 + accumulator.percent[CRIT_RATE_IDX]!) * 100),
       unit: "percent",
     },
     {
       key: "critDmg",
       label: "暴击伤害",
-      value: truncatePercent((0.5 + (accumulator.percent["CRIT DMG"] ?? 0)) * 100),
+      value: truncatePercent((0.5 + accumulator.percent[CRIT_DMG_IDX]!) * 100),
       unit: "percent",
     },
   ];
 
-  for (const [sourceKey, definition] of Object.entries(percentLabels)) {
-    if (sourceKey === "CRIT Rate" || sourceKey === "CRIT DMG") continue;
-    const base = sourceKey === "Energy Regeneration Rate" ? 1 : 0;
-    const value = base + (accumulator.percent[sourceKey] ?? 0);
-    if (value)
+  for (let i = 2; i < PERCENT_DEFS.length; i += 1) {
+    const base = i === ERR_IDX ? 1 : 0;
+    const value = base + accumulator.percent[i]!;
+    if (value) {
+      const def = PERCENT_DEFS[i]!;
       stats.push({
-        key: definition.key,
-        label: definition.label,
+        key: def[1],
+        label: def[2],
         value: truncatePercent(value * 100),
         unit: "percent",
       });
+    }
   }
   return stats;
 }

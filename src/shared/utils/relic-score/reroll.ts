@@ -2,9 +2,8 @@
  * Expected perfection change if substats were fully rerolled (analytical average).
  */
 
-import { SUBSTAT_KEYS, effectiveWeight } from "./tables";
+import { SUBSTAT_KEYS, SUBSTAT_LINE_WEIGHT, effectiveWeight, type SubstatKey } from "./tables";
 import { maxWeightedRolls, scoreRelic, type ScoreRelicInput } from "./score";
-import { probabilityOfInitialSubs } from "./est-tbp";
 
 export interface RerollPotentialResult {
   currentPerfectionPct: number;
@@ -13,43 +12,64 @@ export interface RerollPotentialResult {
   summary: string;
 }
 
+// Exact marginal inclusion probability P(sub ∈ S | mainStat) via exact 4-draw without-replacement DP:
+// P(k ∈ S) = 1 - P(k ∉ S), computed in O(|pool| * |pool|) once per mainStat instead of 495*24 permutations.
+const EXPECTED_ROLL_FACTOR = (1 + 5 / 4) * 0.9;
+const marginalProbsByMainCache = new Map<string, ReadonlyArray<[SubstatKey, number]>>();
+
+function getMarginalProbs(mainStat: string): ReadonlyArray<[SubstatKey, number]> {
+  const cached = marginalProbsByMainCache.get(mainStat);
+  if (cached) return cached;
+  const pool = SUBSTAT_KEYS.filter((key) => key !== mainStat);
+  const ws = pool.map((k) => SUBSTAT_LINE_WEIGHT[k] ?? 0);
+  // Distinct weights are {4, 6, 8, 10}; group counts give a tiny exact DP state space.
+  const uniqueW = [...new Set(ws)].sort((a, b) => a - b);
+  const baseCounts = uniqueW.map((w) => ws.filter((x) => x === w).length);
+  const memo = new Map<number, number>();
+  const probHitTracked = (counts: number[], targetG: number, draws: number): number => {
+    if (draws === 0 || counts[targetG]! <= 0) return 0;
+    let remW = 0;
+    let key = targetG * 8 + draws;
+    for (let g = 0; g < uniqueW.length; g += 1) {
+      remW += counts[g]! * uniqueW[g]!;
+      key = key * 8 + counts[g]!;
+    }
+    if (remW <= 0) return 0;
+    const hit = memo.get(key);
+    if (hit !== undefined) return hit;
+    let ans = uniqueW[targetG]! / remW;
+    for (let g = 0; g < uniqueW.length; g += 1) {
+      const others = g === targetG ? counts[g]! - 1 : counts[g]!;
+      if (others <= 0) continue;
+      counts[g] -= 1;
+      ans += ((others * uniqueW[g]!) / remW) * probHitTracked(counts, targetG, draws - 1);
+      counts[g] += 1;
+    }
+    memo.set(key, ans);
+    return ans;
+  };
+  const groupProb = uniqueW.map((_, g) => probHitTracked(baseCounts.slice(), g, 4));
+  const entries: Array<[SubstatKey, number]> = pool.map((key, i) => [
+    key,
+    groupProb[uniqueW.indexOf(ws[i]!)]! * EXPECTED_ROLL_FACTOR,
+  ]);
+  marginalProbsByMainCache.set(mainStat, entries);
+  return entries;
+}
+
 /**
- * Approximate expected weighted rolls after a full substat reroll on a 5★ piece:
- * sample all 4-line openers (weighted) with mid-quality (0.9) and average 5 upgrade
- * hits distributed uniformly — closed form via opener weights only.
+ * Approximate expected weighted rolls after a full substat reroll on a 5★ piece.
+ * Exact closed-form via linearity of expectation over cached marginal opener probabilities.
  */
 export function expectedWeightedRollsAfterReroll(
   mainStat: string,
   weights: Record<string, number>,
 ): number {
-  const pool = SUBSTAT_KEYS.filter((key) => key !== mainStat);
-  // Enumerate 4-line openers
-  const combos: string[][] = [];
-  for (let a = 0; a < pool.length; a += 1) {
-    for (let b = a + 1; b < pool.length; b += 1) {
-      for (let c = b + 1; c < pool.length; c += 1) {
-        for (let d = c + 1; d < pool.length; d += 1) {
-          combos.push([pool[a]!, pool[b]!, pool[c]!, pool[d]!]);
-        }
-      }
-    }
+  let sum = 0;
+  for (const [key, factor] of getMarginalProbs(mainStat)) {
+    sum += factor * effectiveWeight(key, weights);
   }
-
-  let weightedSum = 0;
-  let totalP = 0;
-  for (const opener of combos) {
-    const p = probabilityOfInitialSubs(mainStat, opener);
-    if (p <= 0) continue;
-    const lineWeights = opener.map((key) => effectiveWeight(key, weights));
-    // Initial 4 lines at mid quality 0.9 each
-    let score = lineWeights.reduce((sum, w) => sum + w * 0.9, 0);
-    // 5 upgrades uniform among 4 lines → expected upgrades per line = 5/4
-    // each upgrade mid quality 0.9
-    score += lineWeights.reduce((sum, w) => sum + w * (5 / 4) * 0.9, 0);
-    weightedSum += p * score;
-    totalP += p;
-  }
-  return totalP > 0 ? weightedSum / totalP : 0;
+  return sum;
 }
 
 export function rerollPotential(

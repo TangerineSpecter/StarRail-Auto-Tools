@@ -58,6 +58,7 @@ export function buildTargetProgress(
 }
 
 export function lowestTargetPercent(targets: Array<Pick<TargetProgress, "percent">>): number {
+  if (targets.length === 0) return 0;
   return Math.min(...targets.map((target) => target.percent ?? 0));
 }
 

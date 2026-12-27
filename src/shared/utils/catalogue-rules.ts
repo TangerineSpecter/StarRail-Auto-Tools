@@ -123,14 +123,14 @@ export function resolveAbility(
   };
 }
 
-/** Strong Kleene boolean logic; all other operations propagate unknown. */
-export function evaluateExpression(
+const validExpressionCache = new WeakSet<object>();
+
+function evalNode(
   expression: RuleExpression,
   context: ExpressionContext,
-  depth = 0,
+  depth: number,
 ): RuleValue {
-  if (depth > 100 || !expression || (depth === 0 && !validExpression(expression))) return null;
-  const evaluate = (child: RuleExpression) => evaluateExpression(child, context, depth + 1);
+  if (depth > 100 || !expression) return null;
   switch (expression.kind) {
     case "literal":
       return safe(expression.value);
@@ -141,19 +141,21 @@ export function evaluateExpression(
     case "derived":
       return safe(context.derived?.(expression.contributionId));
     case "if": {
-      const condition = bool(evaluate(expression.condition));
-      return condition === null ? null : evaluate(condition ? expression.then : expression.else);
+      const condition = bool(evalNode(expression.condition, context, depth + 1));
+      return condition === null
+        ? null
+        : evalNode(condition ? expression.then : expression.else, context, depth + 1);
     }
     case "floor":
     case "ceil":
     case "round": {
-      const value = evaluate(expression.operand);
+      const value = evalNode(expression.operand, context, depth + 1);
       return typeof value === "number" ? Math[expression.kind](value) : null;
     }
     case "clamp": {
-      const value = evaluate(expression.value),
-        min = evaluate(expression.min),
-        max = evaluate(expression.max);
+      const value = evalNode(expression.value, context, depth + 1),
+        min = evalNode(expression.min, context, depth + 1),
+        max = evalNode(expression.max, context, depth + 1);
       return typeof value === "number" &&
         typeof min === "number" &&
         typeof max === "number" &&
@@ -162,20 +164,26 @@ export function evaluateExpression(
         : null;
     }
     case "not": {
-      const value = bool(evaluate(expression.operand));
+      const value = bool(evalNode(expression.operand, context, depth + 1));
       return value === null ? null : !value;
     }
     case "boolean": {
-      const values = expression.operands.map((operand) => bool(evaluate(operand)));
-      if (expression.op === "and")
-        return values.includes(false) ? false : values.includes(null) ? null : true;
-      if (expression.op === "or")
-        return values.includes(true) ? true : values.includes(null) ? null : false;
-      return null;
+      let hasNull = false;
+      const isAnd = expression.op === "and";
+      const isOr = expression.op === "or";
+      if (!isAnd && !isOr) return null;
+      const ops = expression.operands;
+      for (let i = 0; i < ops.length; i += 1) {
+        const v = bool(evalNode(ops[i]!, context, depth + 1));
+        if (isAnd && v === false) return false;
+        if (isOr && v === true) return true;
+        if (v === null) hasNull = true;
+      }
+      return hasNull ? null : isAnd;
     }
     case "arithmetic": {
-      const left = evaluate(expression.left),
-        right = evaluate(expression.right);
+      const left = evalNode(expression.left, context, depth + 1),
+        right = evalNode(expression.right, context, depth + 1);
       if (typeof left !== "number" || typeof right !== "number") return null;
       switch (expression.op) {
         case "add":
@@ -195,8 +203,8 @@ export function evaluateExpression(
       }
     }
     case "compare": {
-      const left = evaluate(expression.left),
-        right = evaluate(expression.right);
+      const left = evalNode(expression.left, context, depth + 1),
+        right = evalNode(expression.right, context, depth + 1);
       if (left === null || right === null || typeof left !== typeof right) return null;
       if (expression.op === "eq") return left === right;
       if (expression.op === "ne") return left !== right;
@@ -217,6 +225,20 @@ export function evaluateExpression(
     default:
       return null;
   }
+}
+
+/** Strong Kleene boolean logic; all other operations propagate unknown. */
+export function evaluateExpression(
+  expression: RuleExpression,
+  context: ExpressionContext,
+  depth = 0,
+): RuleValue {
+  if (depth > 100 || !expression) return null;
+  if (depth === 0 && !validExpressionCache.has(expression)) {
+    if (!validExpression(expression)) return null;
+    validExpressionCache.add(expression);
+  }
+  return evalNode(expression, context, depth);
 }
 
 function references(expression: RuleExpression | undefined, depth = 0): RuleExpression[] {

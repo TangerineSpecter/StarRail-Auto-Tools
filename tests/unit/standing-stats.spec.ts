@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import lightConesJson from "@/data/light-cones.json";
 import {

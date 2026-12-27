@@ -49,6 +49,11 @@ export interface StandingConversion {
   cap: number;
   inputOffset: number;
 }
+
+export function standingConversionValue(conversion: StandingConversion, input: number): number {
+  return Math.min(Math.max(0, input - conversion.inputOffset) * conversion.ratio, conversion.cap);
+}
+
 const definitions = definitionsJson as unknown as StandingDefinitions;
 const coneEffects = new Map(
   lightConesJson.lightCones.map((entry) => [entry.id, entry.skill?.effects ?? []]),

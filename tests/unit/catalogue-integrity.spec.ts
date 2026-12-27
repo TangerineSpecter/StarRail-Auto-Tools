@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { mechanicCatalogue } from "@/shared/catalogue/mechanics";
 import relicSets from "@/data/relic-sets.json";
